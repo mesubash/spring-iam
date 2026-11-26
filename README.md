@@ -55,12 +55,14 @@ Dev seed admin (from `V5__example_seed.sql`): `admin@example.com` /
 
 ---
 
-## Sign-in pages
+## Ready-made frontends
 
-IAM is API-only. If you want ready-made sign-in pages for your users, use
-[accounts-portal](https://github.com/mesubash/accounts-portal): sign in, sign
-up, email verification, password reset, TOTP with recovery codes, Google
-sign-in and the SSO hand-off, built against this API.
+IAM is API-only. Two companion apps are built against this API, each with a live demo that needs no backend:
+
+| App | For | Demo |
+| --- | --- | --- |
+| [accounts-portal](https://github.com/mesubash/accounts-portal) | Sign-in pages for your users: sign up, email verification, password reset, TOTP with recovery codes, Google, SSO hand-off | [accounts-portal.vercel.app](https://accounts-portal.vercel.app) |
+| [access-control-hub](https://github.com/mesubash/access-control-hub) | Admin console: users, roles, scopes, policies, audit log, and a step-by-step view of each decision | [access-control-console.vercel.app](https://access-control-console.vercel.app) |
 
 ```bash
 git clone https://github.com/mesubash/accounts-portal && cd accounts-portal
@@ -68,8 +70,8 @@ bun install
 IAM_URL=http://localhost:8080 bun run dev     # http://localhost:3000
 ```
 
-Set `APP_FRONTEND_URL=http://localhost:3000` so SSO sends signed-out users
-there. Prefer your own UI? Build it against `/api/auth/**` the same way.
+Set `APP_FRONTEND_URL` to the portal's address so SSO sends signed-out users there.
+Prefer your own UI? Build it against `/api/auth/**` and `/api/v1/**` the same way.
 
 ---
 
