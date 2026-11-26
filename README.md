@@ -55,6 +55,24 @@ Dev seed admin (from `V5__example_seed.sql`): `admin@example.com` /
 
 ---
 
+## Sign-in pages
+
+IAM is API-only. If you want ready-made sign-in pages for your users, use
+[accounts-portal](https://github.com/mesubash/accounts-portal): sign in, sign
+up, email verification, password reset, TOTP with recovery codes, Google
+sign-in and the SSO hand-off, built against this API.
+
+```bash
+git clone https://github.com/mesubash/accounts-portal && cd accounts-portal
+bun install
+IAM_URL=http://localhost:8080 bun run dev     # http://localhost:3000
+```
+
+Set `APP_FRONTEND_URL=http://localhost:3000` so SSO sends signed-out users
+there. Prefer your own UI? Build it against `/api/auth/**` the same way.
+
+---
+
 ## Core concepts
 
 | Concept | Meaning |
