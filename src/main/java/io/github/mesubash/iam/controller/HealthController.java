@@ -10,7 +10,8 @@ import org.springframework.boot.health.contributor.Health;
 import org.springframework.boot.health.contributor.HealthIndicator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.core.RedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
+import io.github.mesubash.iam.shared.store.InMemoryKeyValueStore;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -70,14 +71,18 @@ public class HealthController {
 @RequiredArgsConstructor
 class HealthIndicatorsConfig {
 
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final KeyValueStore store;
     private final JdbcTemplate jdbcTemplate;
 
+    // Keeps its name so Boot's own Redis indicator stays off; in memory mode there is nothing to ping.
     @Bean
     HealthIndicator redisHealthIndicator() {
         return () -> {
+            if (store instanceof InMemoryKeyValueStore) {
+                return Health.up().withDetail("store", "memory").build();
+            }
             try {
-                redisTemplate.opsForValue().get("health-check");
+                store.get("health-check");
                 return Health.up()
                         .withDetail("redis", "Connection successful")
                         .build();

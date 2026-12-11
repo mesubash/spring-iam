@@ -45,7 +45,7 @@ spring:
     baseline-version: 0
     validate-on-migrate: true
 
-  # Redis Configuration
+  # Redis Configuration (used when iam.store=redis)
   data:
     redis:
       host: ${REDIS_HOST:localhost}
@@ -59,13 +59,6 @@ spring:
           min-idle: 2
           max-wait: 2000ms
       timeout: 2000ms
-
-  # Cache Configuration
-  cache:
-    type: redis
-    redis:
-      time-to-live: 300000  # 5 minutes default
-      cache-null-values: false
 
 # Actuator Configuration
 management:
@@ -89,6 +82,11 @@ management:
 
 # Application-Specific Configuration
 iam:
+  # Where sessions, one-time codes, revocations, rate limits and the authorization cache live.
+  #   redis  (default) shared by every instance; required for more than one instance.
+  #   memory           this process only: no Redis needed, single instance, lost on restart.
+  store: ${IAM_STORE:redis}
+
   authorization:
     # Cache TTL settings
     cache:
@@ -236,7 +234,6 @@ logging:
     io.github.mesubash.iam: DEBUG
     org.springframework.security: WARN
     org.hibernate.SQL: WARN
-    org.springframework.cache: DEBUG
   pattern:
     console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
   file:

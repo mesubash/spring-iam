@@ -15,13 +15,19 @@ Every setting, its env var, and its default. Settings live in
 | `DB_NAME` | `iam_db` | database name |
 | `DB_USERNAME` / `DB_PASSWORD` | `postgres` / `postgres` | credentials |
 | `JPA_DDL_AUTO` | `none` | Flyway owns the schema; `validate` to check entities in CI |
-| `REDIS_HOST` | `localhost` | Redis host (compose overrides to `redis`) |
+| `IAM_STORE` | `redis` | where sessions, one-time codes, revocations, rate limits and the authorization cache live: `redis`, or `memory` (no Redis; single instance only, state lost on restart) |
+| `REDIS_HOST` | `localhost` | Redis host (compose overrides to `redis`); unused with `IAM_STORE=memory` |
 | `REDIS_PORT` | `6379` | Redis port |
 | `REDIS_PASSWORD` | *(empty)* | Redis auth |
 | `SERVER_PORT` | `8080` | HTTP port |
 
 PostgreSQL needs the `uuid-ossp`, `ltree`, and `pgcrypto` extensions — the
 migrations create them.
+
+**`IAM_STORE=memory`** suits a single small deployment: it needs only PostgreSQL.
+Run one instance only: a second instance would not see the first one's logouts,
+rate-limit counters or MFA challenges. Other services can't use the shared-Redis
+sign-out cutoff; they use introspection or the revocation feed instead.
 
 ---
 

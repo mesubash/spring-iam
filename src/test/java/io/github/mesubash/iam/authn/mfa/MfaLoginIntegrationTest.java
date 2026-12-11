@@ -12,7 +12,7 @@ import io.github.mesubash.iam.shared.exception.UnauthorizedException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 
 import java.time.Duration;
 import java.util.List;
@@ -30,7 +30,7 @@ class MfaLoginIntegrationTest {
     @Autowired private AuthService authService;
     @Autowired private MfaService mfaService;
     @Autowired private IdentityRepository identityRepository;
-    @Autowired private StringRedisTemplate redis;
+    @Autowired private KeyValueStore redis;
     @Autowired private TokenEncryptionUtil encryption;
     @Autowired private io.github.mesubash.iam.authn.security.JwtTokenProvider jwt;
 
@@ -98,7 +98,7 @@ class MfaLoginIntegrationTest {
         mfaService.enable(id, TotpServiceTest.codeFor(secret, nowStep()));
 
         String code = "test-" + UUID.randomUUID();
-        redis.opsForValue().set(OAuth2AuthenticationSuccessHandler.EXCHANGE_PREFIX + code,
+        redis.set(OAuth2AuthenticationSuccessHandler.EXCHANGE_PREFIX + code,
                 encryption.encrypt(id + " google"), Duration.ofSeconds(60));
 
         LoginResult result = authService.exchangeOAuthCode(code, null, "junit");

@@ -66,7 +66,7 @@ public class AuthServiceImpl implements AuthService {
     private final SessionService sessionService;
     private final TokenBlacklistService tokenBlacklistService;
     private final TokenEncryptionUtil tokenEncryptionUtil;
-    private final org.springframework.data.redis.core.StringRedisTemplate stringRedisTemplate;
+    private final io.github.mesubash.iam.shared.store.KeyValueStore store;
     private final JwtConfig jwtConfig;
     private final AuthzQueryService authzQueryService;
     private final SecurityEventService securityEventService;
@@ -251,7 +251,7 @@ public class AuthServiceImpl implements AuthService {
         // SSO code: minted from a session that already passed the MFA gate, so the app's new
         // session is issued directly and inherits that session's amr.
         // "<identityId> <amr>[ <audience>]": the audience the app asked for at authorize.
-        String sso = stringRedisTemplate.opsForValue().getAndDelete(SSO_CODE_PREFIX + code);
+        String sso = store.getAndDelete(SSO_CODE_PREFIX + code);
         if (sso != null) {
             String[] ssoBundle = tokenEncryptionUtil.decrypt(sso).split(" ", 3);
             Identity identity = identityRepository.findById(UUID.fromString(ssoBundle[0]))
@@ -264,8 +264,7 @@ public class AuthServiceImpl implements AuthService {
         }
 
         // Single-use: GETDEL — a second exchange with the same code fails
-        String encrypted = stringRedisTemplate.opsForValue()
-                .getAndDelete(OAuth2AuthenticationSuccessHandler.EXCHANGE_PREFIX + code);
+        String encrypted = store.getAndDelete(OAuth2AuthenticationSuccessHandler.EXCHANGE_PREFIX + code);
         if (encrypted == null) {
             throw new InvalidTokenException("Invalid or expired exchange code");
         }
@@ -300,14 +299,14 @@ public class AuthServiceImpl implements AuthService {
         List<String> amr = live.amr();
 
         if (askConsent && !Boolean.TRUE.equals(
-                stringRedisTemplate.hasKey(SSO_CONSENT_PREFIX + identity.getId() + ":" + redirectOrigin))) {
+                store.hasKey(SSO_CONSENT_PREFIX + identity.getId() + ":" + redirectOrigin))) {
             return null;
         }
 
         byte[] codeBytes = new byte[16];
         secureRandom.nextBytes(codeBytes);
         String code = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(codeBytes);
-        stringRedisTemplate.opsForValue().set(SSO_CODE_PREFIX + code,
+        store.set(SSO_CODE_PREFIX + code,
                 tokenEncryptionUtil.encrypt(identity.getId() + " " + String.join(",", amr)
                         + (resolvedAudience == null ? "" : " " + resolvedAudience)), SSO_CODE_TTL);
         return code;
@@ -351,7 +350,7 @@ public class AuthServiceImpl implements AuthService {
 
     @Override
     public void grantSsoConsent(UUID identityId, String redirectOrigin) {
-        stringRedisTemplate.opsForValue().set(SSO_CONSENT_PREFIX + identityId + ":" + redirectOrigin,
+        store.set(SSO_CONSENT_PREFIX + identityId + ":" + redirectOrigin,
                 "1", SSO_CONSENT_TTL);
     }
 
@@ -485,7 +484,7 @@ public class AuthServiceImpl implements AuthService {
 
         // token -> "identityId|newEmail", verified against the NEW address
         String token = PasswordUtil.generateSecureToken(32);
-        stringRedisTemplate.opsForValue().set(EMAIL_CHANGE_PREFIX + sha256(token),
+        store.set(EMAIL_CHANGE_PREFIX + sha256(token),
                 identity.getId() + "|" + newEmail, java.time.Duration.ofHours(24));
 
         notificationPort.sendEmailVerification(newEmail, token);
@@ -496,7 +495,7 @@ public class AuthServiceImpl implements AuthService {
     @Transactional
     public void verifyEmailChange(String token) {
         String key = EMAIL_CHANGE_PREFIX + sha256(token);
-        String value = stringRedisTemplate.opsForValue().getAndDelete(key);
+        String value = store.getAndDelete(key);
         if (value == null) {
             throw new InvalidTokenException("Invalid or expired email change token");
         }

@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.SimpleUrlAuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
@@ -39,7 +39,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
 
     private final TokenEncryptionUtil tokenEncryptionUtil;
     private final HttpCookieOAuth2AuthorizationRequestRepository authorizationRequestRepository;
-    private final StringRedisTemplate redisTemplate;
+    private final KeyValueStore store;
     private final SecureRandom secureRandom = new SecureRandom();
 
     @Value("${app.frontend.url:http://localhost:3000}")
@@ -78,7 +78,7 @@ public class OAuth2AuthenticationSuccessHandler extends SimpleUrlAuthenticationS
         String code = Base64.getUrlEncoder().withoutPadding().encodeToString(codeBytes);
 
         String audience = authorizationRequestRepository.getAudienceFromCookie(request);
-        redisTemplate.opsForValue().set(EXCHANGE_PREFIX + code,
+        store.set(EXCHANGE_PREFIX + code,
                 tokenEncryptionUtil.encrypt(userPrincipal.getId() + " " + provider(authentication)
                         + (audience == null ? "" : " " + audience)), EXCHANGE_TTL);
 

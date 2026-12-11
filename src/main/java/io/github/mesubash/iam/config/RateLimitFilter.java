@@ -9,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.RedisConnectionFailureException;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -20,7 +20,7 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.util.HexFormat;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
+import java.time.Duration;
 
 @Slf4j
 @Component
@@ -53,7 +53,7 @@ public class RateLimitFilter extends OncePerRequestFilter {
             "/api/auth/request-reactivation"
     );
 
-    private final StringRedisTemplate redisTemplate;
+    private final KeyValueStore store;
 
     @Value("${iam.rate-limit.max-requests:10}")
     private int maxRequests;
@@ -71,8 +71,8 @@ public class RateLimitFilter extends OncePerRequestFilter {
     @Value("${iam.rate-limit.fail-mode:closed}")
     private String failMode;
 
-    public RateLimitFilter(StringRedisTemplate redisTemplate) {
-        this.redisTemplate = redisTemplate;
+    public RateLimitFilter(KeyValueStore store) {
+        this.store = store;
     }
 
     @Override
@@ -90,19 +90,19 @@ public class RateLimitFilter extends OncePerRequestFilter {
         String key = RATE_LIMIT_PREFIX + path + ":" + (refresh ? refreshKey(request) : ClientIpResolver.resolve(request));
 
         try {
-            Long count = redisTemplate.opsForValue().increment(key);
+            Long count = store.increment(key);
             if (count != null && count == 1) {
-                redisTemplate.expire(key, windowSeconds, TimeUnit.SECONDS);
+                store.expire(key, Duration.ofSeconds(windowSeconds));
             }
 
             if (count != null && count > limit) {
-                Long ttl = redisTemplate.getExpire(key, TimeUnit.SECONDS);
+                long ttl = store.ttlSeconds(key);
                 response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
                 response.setContentType("application/json");
-                response.setHeader("Retry-After", String.valueOf(ttl != null ? ttl : windowSeconds));
+                response.setHeader("Retry-After", String.valueOf(ttl > 0 ? ttl : windowSeconds));
                 response.setHeader("X-RateLimit-Limit", String.valueOf(limit));
                 response.setHeader("X-RateLimit-Remaining", "0");
-                response.setHeader("X-RateLimit-Retry-After-Seconds", String.valueOf(ttl != null ? ttl : windowSeconds));
+                response.setHeader("X-RateLimit-Retry-After-Seconds", String.valueOf(ttl > 0 ? ttl : windowSeconds));
                 response.getWriter().write(
                         "{\"success\":false,\"message\":\"Too many requests. Please try again later.\"}");
                 return;

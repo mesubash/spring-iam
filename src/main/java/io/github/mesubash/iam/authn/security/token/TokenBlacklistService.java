@@ -2,7 +2,7 @@ package io.github.mesubash.iam.authn.security.token;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -21,26 +21,26 @@ public class TokenBlacklistService {
     private static final String JTI_PREFIX = "authn:bl:jti:";
     private static final String SID_PREFIX = "authn:bl:sid:";
 
-    private final StringRedisTemplate redisTemplate;
+    private final KeyValueStore store;
 
     public void blacklistJti(String jti, long ttlMs) {
         if (jti != null && ttlMs > 0) {
-            redisTemplate.opsForValue().set(JTI_PREFIX + jti, "1", Duration.ofMillis(ttlMs));
+            store.set(JTI_PREFIX + jti, "1", Duration.ofMillis(ttlMs));
         }
     }
 
     public void blacklistSid(UUID sid, long ttlMs) {
         if (sid != null && ttlMs > 0) {
-            redisTemplate.opsForValue().set(SID_PREFIX + sid, "1", Duration.ofMillis(ttlMs));
+            store.set(SID_PREFIX + sid, "1", Duration.ofMillis(ttlMs));
         }
     }
 
     public boolean isBlacklisted(String jti, UUID sid) {
         try {
-            if (jti != null && Boolean.TRUE.equals(redisTemplate.hasKey(JTI_PREFIX + jti))) {
+            if (jti != null && Boolean.TRUE.equals(store.hasKey(JTI_PREFIX + jti))) {
                 return true;
             }
-            return sid != null && Boolean.TRUE.equals(redisTemplate.hasKey(SID_PREFIX + sid));
+            return sid != null && Boolean.TRUE.equals(store.hasKey(SID_PREFIX + sid));
         } catch (Exception e) {
             log.error("Blacklist check failed — failing closed", e);
             return true;

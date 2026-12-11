@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.UUID;
@@ -29,7 +29,7 @@ class RevocationCutoffIntegrationTest {
     @Autowired private IdentityRepository identityRepository;
     @Autowired private RevocationService revocationService;
     @Autowired private SessionService sessionService;
-    @Autowired private StringRedisTemplate redis;
+    @Autowired private KeyValueStore redis;
 
     private String loginNewUser(String email) {
         RegisterRequest register = new RegisterRequest();
@@ -86,11 +86,11 @@ class RevocationCutoffIntegrationTest {
         assertThat(revocationService.isRevoked(id, System.currentTimeMillis())).isFalse();
 
         sessionService.revokeAll(id, "LOGOUT_ALL");
-        long cutoff = Long.parseLong(redis.opsForValue().get(RevocationService.KEY_PREFIX + id));
+        long cutoff = Long.parseLong(redis.get(RevocationService.KEY_PREFIX + id));
 
         assertThat(revocationService.isRevoked(id, cutoff - 1)).isTrue();
         assertThat(revocationService.isRevoked(id, cutoff)).isTrue();
         assertThat(revocationService.isRevoked(id, cutoff + 1)).isFalse();
-        assertThat(redis.getExpire(RevocationService.KEY_PREFIX + id)).isPositive();
+        assertThat(redis.ttlSeconds(RevocationService.KEY_PREFIX + id)).isPositive();
     }
 }

@@ -37,7 +37,7 @@ public class MfaService {
     private final PasswordEncoder passwordEncoder;
     private final IdentityRepository identityRepository;
     private final SecurityEventService securityEventService;
-    private final org.springframework.data.redis.core.StringRedisTemplate redis;
+    private final io.github.mesubash.iam.shared.store.KeyValueStore store;
 
     @Value("${iam.mfa.issuer:spring-iam}")
     private String issuer;
@@ -48,7 +48,7 @@ public class MfaService {
     private static final java.time.Duration FAIL_WINDOW = java.time.Duration.ofMinutes(15);
 
     private void assertNotLockedOut(UUID identityId) {
-        String v = redis.opsForValue().get(FAIL_PREFIX + identityId);
+        String v = store.get(FAIL_PREFIX + identityId);
         if (v != null && Integer.parseInt(v) >= MAX_FAILURES) {
             throw new BadRequestException(
                     "Too many incorrect codes. Try again later or use a recovery code.");
@@ -57,14 +57,14 @@ public class MfaService {
 
     private void recordFailure(UUID identityId) {
         String key = FAIL_PREFIX + identityId;
-        Long used = redis.opsForValue().increment(key);
+        Long used = store.increment(key);
         if (used != null && used == 1L) {
-            redis.expire(key, FAIL_WINDOW);
+            store.expire(key, FAIL_WINDOW);
         }
     }
 
     private void clearFailures(UUID identityId) {
-        redis.delete(FAIL_PREFIX + identityId);
+        store.delete(FAIL_PREFIX + identityId);
     }
 
     public record SetupResult(String otpauthUri, String secret) {}

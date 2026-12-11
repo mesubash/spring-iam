@@ -1,35 +1,24 @@
 package io.github.mesubash.iam.config;
 
+import io.github.mesubash.iam.shared.store.InMemoryKeyValueStore;
+
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
 import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import java.util.HashMap;
-import java.util.Map;
-
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 /** /refresh is limited per session at its own cap; other auth endpoints per IP. */
 class RateLimitFilterTest {
 
-    private final Map<String, Long> counters = new HashMap<>();
+    private final InMemoryKeyValueStore store = new InMemoryKeyValueStore();
     private final RateLimitFilter filter;
 
-    @SuppressWarnings("unchecked")
     RateLimitFilterTest() {
-        StringRedisTemplate redis = mock(StringRedisTemplate.class);
-        ValueOperations<String, String> ops = mock(ValueOperations.class);
-        when(redis.opsForValue()).thenReturn(ops);
-        when(ops.increment(anyString())).thenAnswer(inv -> counters.merge(inv.getArgument(0), 1L, Long::sum));
-        filter = new RateLimitFilter(redis);
+        filter = new RateLimitFilter(store);
         ReflectionTestUtils.setField(filter, "maxRequests", 2);
         ReflectionTestUtils.setField(filter, "refreshMaxRequests", 3);
         ReflectionTestUtils.setField(filter, "refreshCookieName", "__Host-Refresh");
@@ -53,7 +42,9 @@ class RateLimitFilterTest {
 
         // Same IP, another session: its own budget.
         assertThat(call("/api/auth/refresh", "session-b")).isEqualTo(200);
-        assertThat(counters.keySet()).noneMatch(k -> k.contains("session-a"));
+        // The raw refresh token never becomes part of a key: it is hashed.
+        assertThat(store.hasKey("rate_limit:/api/auth/refresh:sess:session-a")).isFalse();
+        assertThat(store.hasKey("rate_limit:/api/auth/refresh:session-a")).isFalse();
     }
 
     @Test

@@ -3,12 +3,13 @@ package io.github.mesubash.iam.authn.security.token;
 import io.github.mesubash.iam.authn.entity.enums.TokenType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.stereotype.Service;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.util.HexFormat;
+import java.time.Duration;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -25,15 +26,15 @@ public class RedisTokenService implements TokenService {
     private static final long EMAIL_VERIFICATION_TTL_MS = TimeUnit.HOURS.toMillis(24);
     private static final long ACCOUNT_REACTIVATION_TTL_MS = TimeUnit.DAYS.toMillis(7);
 
-    private final StringRedisTemplate redisTemplate;
+    private final KeyValueStore store;
 
     @Override
     public void store(String userId, String token, TokenType tokenType) {
         if (userId == null || token == null) {
             return;
         }
-        redisTemplate.opsForValue().set(key(tokenType, token), userId,
-                ttlFor(tokenType), TimeUnit.MILLISECONDS);
+        store.set(key(tokenType, token), userId,
+                Duration.ofMillis(ttlFor(tokenType)));
         log.info("Stored {} token for user {}", tokenType, userId);
     }
 
@@ -42,13 +43,13 @@ public class RedisTokenService implements TokenService {
         if (token == null) {
             return null;
         }
-        return redisTemplate.opsForValue().get(key(tokenType, token));
+        return store.get(key(tokenType, token));
     }
 
     @Override
     public void revoke(String userId, String token, TokenType tokenType) {
         if (token != null) {
-            redisTemplate.delete(key(tokenType, token));
+            store.delete(key(tokenType, token));
         }
     }
 

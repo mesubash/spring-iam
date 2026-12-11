@@ -14,7 +14,7 @@ import io.github.mesubash.iam.shared.exception.InvalidTokenException;
 import io.github.mesubash.iam.shared.exception.TokenReuseException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -43,7 +43,7 @@ public class SessionService {
     private final RefreshTokenRepository refreshTokenRepository;
     private final TokenBlacklistService blacklistService;
     private final TokenEncryptionUtil encryptionUtil;
-    private final StringRedisTemplate redisTemplate;
+    private final KeyValueStore store;
     private final JwtConfig jwtConfig;
     private final SecurityEventService securityEventService;
     private final RevocationService revocationService;
@@ -55,7 +55,7 @@ public class SessionService {
                           RefreshTokenRepository refreshTokenRepository,
                           TokenBlacklistService blacklistService,
                           TokenEncryptionUtil encryptionUtil,
-                          StringRedisTemplate redisTemplate,
+                          KeyValueStore store,
                           JwtConfig jwtConfig,
                           SecurityEventService securityEventService,
                           RevocationService revocationService,
@@ -65,7 +65,7 @@ public class SessionService {
         this.refreshTokenRepository = refreshTokenRepository;
         this.blacklistService = blacklistService;
         this.encryptionUtil = encryptionUtil;
-        this.redisTemplate = redisTemplate;
+        this.store = store;
         this.jwtConfig = jwtConfig;
         this.securityEventService = securityEventService;
         this.revocationService = revocationService;
@@ -158,7 +158,7 @@ public class SessionService {
         sessionRepository.save(session);
 
         // Idempotent-retry cache: encrypted successor, single grace window
-        redisTemplate.opsForValue().set(RETRY_PREFIX + hash,
+        store.set(RETRY_PREFIX + hash,
                 encryptionUtil.encrypt(newRaw), rotationGrace);
 
         return new RotationResult(session, newRaw, false);
@@ -210,7 +210,7 @@ public class SessionService {
                 && token.getReplacedAt().plus(rotationGrace).isAfter(Instant.now());
 
         if (withinGrace) {
-            String cached = redisTemplate.opsForValue().get(RETRY_PREFIX + hash);
+            String cached = store.get(RETRY_PREFIX + hash);
             if (cached != null) {
                 log.debug("Refresh retry within grace for session {}", session.getId());
                 return new RotationResult(session, encryptionUtil.decrypt(cached), true);

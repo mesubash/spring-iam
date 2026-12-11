@@ -2,7 +2,7 @@ package io.github.mesubash.iam.authz.service;
 
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.data.redis.core.RedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.stereotype.Service;
 
 import java.time.Duration;
@@ -10,7 +10,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Redis caching with versioned key prefixes: invalidation is one INCR on a
+ * Authorization caching (Redis or in-memory, see KeyValueStore) with versioned key prefixes: invalidation is one INCR on a
  * version counter — old keys become unreachable and die by TTL. No KEYS/SCAN
  * anywhere; every operation is O(1).
  */
@@ -18,7 +18,7 @@ import java.util.UUID;
 @Service
 public class CacheService {
 
-    private final RedisTemplate<String, Object> redisTemplate;
+    private final KeyValueStore store;
 
     private final Duration permissionsTtl;
     private final Duration denyRulesTtl;
@@ -34,13 +34,13 @@ public class CacheService {
     private static final String VER_POLICY = "auth:ver:policy";
 
     public CacheService(
-            RedisTemplate<String, Object> redisTemplate,
+            KeyValueStore store,
             @Value("${iam.authorization.cache.permissions-ttl:300}") int permissionsTtlSec,
             @Value("${iam.authorization.cache.deny-rules-ttl:60}") int denyRulesTtlSec,
             @Value("${iam.authorization.cache.scope-ttl:3600}") int scopeTtlSec,
             @Value("${iam.authorization.cache.role-ttl:1800}") int roleTtlSec,
             @Value("${iam.authorization.cache.policy-ttl:120}") int policyTtlSec) {
-        this.redisTemplate = redisTemplate;
+        this.store = store;
         this.permissionsTtl = Duration.ofSeconds(permissionsTtlSec);
         this.denyRulesTtl = Duration.ofSeconds(denyRulesTtlSec);
         this.scopeTtl = Duration.ofSeconds(scopeTtlSec);
@@ -200,8 +200,8 @@ public class CacheService {
 
     private long version(String counterKey) {
         try {
-            Object value = redisTemplate.opsForValue().get(counterKey);
-            return value != null ? Long.parseLong(value.toString()) : 0L;
+            String value = store.get(counterKey);
+            return value != null ? Long.parseLong(value) : 0L;
         } catch (Exception e) {
             log.error("Failed to read cache version {}", counterKey, e);
             return -1L; // unreachable key namespace ⇒ behaves as cache miss
@@ -210,7 +210,7 @@ public class CacheService {
 
     private void increment(String counterKey) {
         try {
-            redisTemplate.opsForValue().increment(counterKey);
+            store.increment(counterKey);
         } catch (Exception e) {
             log.error("Failed to bump cache version {}", counterKey, e);
         }
@@ -218,7 +218,7 @@ public class CacheService {
 
     private void set(String key, Object value, Duration ttl) {
         try {
-            redisTemplate.opsForValue().set(key, value, ttl);
+            store.setObject(key, value, ttl);
         } catch (Exception e) {
             log.error("Failed to cache {}", key, e);
         }
@@ -226,7 +226,7 @@ public class CacheService {
 
     private Object get(String key) {
         try {
-            return redisTemplate.opsForValue().get(key);
+            return store.getObject(key);
         } catch (Exception e) {
             log.error("Failed to read cache {}", key, e);
             return null;

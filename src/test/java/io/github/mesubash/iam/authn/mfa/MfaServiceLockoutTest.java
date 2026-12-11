@@ -11,8 +11,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.mockito.junit.jupiter.MockitoSettings;
 import org.mockito.quality.Strictness;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.data.redis.core.ValueOperations;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import java.util.List;
@@ -43,16 +42,14 @@ class MfaServiceLockoutTest {
     @Mock private PasswordEncoder passwordEncoder;
     @Mock private IdentityRepository identityRepository;
     @Mock private SecurityEventService securityEventService;
-    @Mock private StringRedisTemplate redis;
-    @Mock private ValueOperations<String, String> ops;
+    @Mock private KeyValueStore redis;
 
     @InjectMocks private MfaService service;
 
     private final UUID id = UUID.randomUUID();
 
     private void withFailureCount(String count) {
-        when(redis.opsForValue()).thenReturn(ops);
-        when(ops.get("mfa:fail:" + id)).thenReturn(count);
+        when(redis.get("mfa:fail:" + id)).thenReturn(count);
     }
 
     private void enrolledMethod() {
@@ -96,7 +93,7 @@ class MfaServiceLockoutTest {
         when(totpService.verify(anyString(), anyString(), any())).thenReturn(Optional.empty());
 
         assertThat(service.verifyForLogin(id, "000000")).isFalse();
-        verify(ops).increment("mfa:fail:" + id);
+        verify(redis).increment("mfa:fail:" + id);
     }
 
     @Test

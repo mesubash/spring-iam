@@ -44,7 +44,7 @@ class AudienceIntegrationTest {
     @Autowired private IdentityRepository identityRepository;
     @Autowired private TokenEncryptionUtil encryption;
     @Autowired private JwtTokenProvider jwt;
-    @Autowired private org.springframework.data.redis.core.StringRedisTemplate redis;
+    @Autowired private io.github.mesubash.iam.shared.store.KeyValueStore redis;
     @Autowired private io.github.mesubash.iam.authz.repository.PermissionRepository permissionRepository;
     @Autowired private io.github.mesubash.iam.authz.repository.RoleRepository roleRepository;
     @Autowired private io.github.mesubash.iam.authz.repository.RolePermissionRepository rolePermissionRepository;
@@ -137,8 +137,8 @@ class AudienceIntegrationTest {
     void oauthExchangeUsesTheAudienceTheFlowStartedWith() {
         UUID id = identityRepository.findByPrimaryEmail(newVerifiedUser()).orElseThrow().getId();
         String prefix = io.github.mesubash.iam.authn.security.oauth2.OAuth2AuthenticationSuccessHandler.EXCHANGE_PREFIX;
-        redis.opsForValue().set(prefix + "c1", encryption.encrypt(id + " google billing"));
-        redis.opsForValue().set(prefix + "c2", encryption.encrypt(id + " google elsewhere"));
+        redis.set(prefix + "c1", encryption.encrypt(id + " google billing"), java.time.Duration.ofMinutes(1));
+        redis.set(prefix + "c2", encryption.encrypt(id + " google elsewhere"), java.time.Duration.ofMinutes(1));
 
         JwtResponse tokens = authService.exchangeOAuthCode("c1", null, "junit").tokens();
         assertThat(aud(tokens)).isEqualTo(java.util.Set.of("billing"));

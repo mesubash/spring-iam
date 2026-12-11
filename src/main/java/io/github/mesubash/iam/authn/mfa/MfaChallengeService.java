@@ -1,7 +1,7 @@
 package io.github.mesubash.iam.authn.mfa;
 
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import io.github.mesubash.iam.shared.store.KeyValueStore;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
@@ -29,7 +29,7 @@ public class MfaChallengeService {
     /** Wrong codes allowed on a single challenge before it is killed. */
     public static final int MAX_ATTEMPTS = 5;
 
-    private final StringRedisTemplate redis;
+    private final KeyValueStore store;
 
     /**
      * Identity awaiting a second factor, the first factor it passed (amr value), and the token
@@ -40,14 +40,14 @@ public class MfaChallengeService {
     public String issueChallenge(UUID identityId, String firstFactor, String audience) {
         String token = token();
         // "<identityId> <firstFactor>[ <audience>]": audience last, so the split keeps it whole.
-        redis.opsForValue().set(CHALLENGE + token,
+        store.set(CHALLENGE + token,
                 identityId + " " + firstFactor + (audience == null ? "" : " " + audience), CHALLENGE_TTL);
         return token;
     }
 
     public String issueEnrollment(UUID identityId) {
         String token = token();
-        redis.opsForValue().set(ENROLL + token, identityId.toString(), ENROLL_TTL);
+        store.set(ENROLL + token, identityId.toString(), ENROLL_TTL);
         return token;
     }
 
@@ -56,7 +56,7 @@ public class MfaChallengeService {
         if (token == null || token.isBlank()) {
             return Optional.empty();
         }
-        String v = redis.opsForValue().get(CHALLENGE + token);
+        String v = store.get(CHALLENGE + token);
         if (v == null) {
             return Optional.empty();
         }
@@ -68,16 +68,16 @@ public class MfaChallengeService {
     /** Burn the challenge. Call only after a successful verification. */
     public void clearChallenge(String token) {
         if (token != null) {
-            redis.delete(CHALLENGE + token);
-            redis.delete(ATTEMPTS + token);
+            store.delete(CHALLENGE + token);
+            store.delete(ATTEMPTS + token);
         }
     }
 
     /** Count a wrong code against this challenge; returns attempts remaining. */
     public int registerFailure(String token) {
-        Long used = redis.opsForValue().increment(ATTEMPTS + token);
+        Long used = store.increment(ATTEMPTS + token);
         if (used != null && used == 1L) {
-            redis.expire(ATTEMPTS + token, CHALLENGE_TTL);
+            store.expire(ATTEMPTS + token, CHALLENGE_TTL);
         }
         return Math.max(0, MAX_ATTEMPTS - (used == null ? MAX_ATTEMPTS : used.intValue()));
     }
@@ -87,13 +87,13 @@ public class MfaChallengeService {
         if (token == null || token.isBlank()) {
             return Optional.empty();
         }
-        String id = redis.opsForValue().get(ENROLL + token);
+        String id = store.get(ENROLL + token);
         return id == null ? Optional.empty() : Optional.of(UUID.fromString(id));
     }
 
     public void clearEnrollment(String token) {
         if (token != null) {
-            redis.delete(ENROLL + token);
+            store.delete(ENROLL + token);
         }
     }
 
