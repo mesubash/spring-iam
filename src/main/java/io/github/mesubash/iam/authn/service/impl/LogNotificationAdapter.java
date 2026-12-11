@@ -15,29 +15,33 @@ import org.springframework.context.annotation.Configuration;
 @Slf4j
 public class LogNotificationAdapter {
 
+    // Concrete return type, not NotificationPort: the @Async proxy must be generated at build
+    // time for native images, and AOT can only do that for a type it can see here.
     @Bean
     @Fallback
-    public NotificationPort logNotificationPort() {
-        return new NotificationPort() {
-            @Override
-            public void sendEmailVerification(String email, String token) {
-                log.warn("DEV notification adapter — email verification for {}: token={}", email, token);
-            }
+    public LogNotificationPort logNotificationPort() {
+        return new LogNotificationPort();
+    }
 
-            @Override
-            public void sendPasswordReset(String email, String token) {
-                log.warn("DEV notification adapter — password reset for {}: token={}", email, token);
-            }
+    public static class LogNotificationPort implements NotificationPort {
+        @Override
+        public void sendEmailVerification(String email, String token) {
+            log.warn("DEV notification adapter — email verification for {}: token={}", email, token);
+        }
 
-            @Override
-            public void sendReactivation(String email, String token) {
-                log.warn("DEV notification adapter — reactivation for {}: token={}", email, token);
-            }
+        @Override
+        public void sendPasswordReset(String email, String token) {
+            log.warn("DEV notification adapter — password reset for {}: token={}", email, token);
+        }
 
-            @Override
-            public void sendAccountLocked(String email) {
-                log.warn("DEV notification adapter — account locked for {}", email);
-            }
-        };
+        @Override
+        public void sendReactivation(String email, String token) {
+            log.warn("DEV notification adapter — reactivation for {}: token={}", email, token);
+        }
+
+        @Override
+        public void sendAccountLocked(String email) {
+            log.warn("DEV notification adapter — account locked for {}", email);
+        }
     }
 }

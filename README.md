@@ -55,6 +55,33 @@ Dev seed admin (from `V5__example_seed.sql`): `admin@example.com` /
 
 ---
 
+### Native image (small footprint)
+
+For small deployments, build a GraalVM native executable instead of the JVM image:
+
+```bash
+docker build -f Dockerfile.native -t spring-iam:native .   # ~7 min, needs ~12 GB RAM for Docker
+```
+
+Measured on the same host against the same Postgres and Redis:
+
+| | JVM image | Native image |
+|---|---|---|
+| Image size | 189 MB | 109 MB |
+| Startup | ~4.5 s | ~0.6 s |
+| Memory, idle | ~600–700 MB | ~130 MB |
+| Memory, after load | ~950 MB | ~450 MB |
+| `/api/v1/authorize` throughput | ~1,000–1,200 req/s | ~1,000 req/s |
+
+Limitation: `iam.features.oauth2` is fixed when the native image is built (it is
+off by default). To offer Google login from a native image, build it with the flag on.
+
+If you add code that uses reflection (new libraries, `@JdbcType`, proxied beans), register
+it in `config/NativeHints.java`, or re-run the GraalVM tracing agent and update
+`META-INF/native-image/io.github.mesubash/spring-iam-agent/`.
+
+---
+
 ## Ready-made frontends
 
 IAM is API-only. Two companion apps are built against this API, each with a live demo that needs no backend:

@@ -1,0 +1,5972 @@
+{
+ "reflection": [
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "main",
+     "parameterTypes": [
+      "java.lang.String[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.SpringIamApplication"
+  },
+  {
+   "methods": [
+    {
+     "name": "getAllowedAudiences",
+     "parameterTypes": []
+    },
+    {
+     "name": "setAllowedAudiences",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    },
+    {
+     "name": "setAudience",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setClaimsMode",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setExpiration",
+     "parameterTypes": [
+      "long"
+     ]
+    },
+    {
+     "name": "setIssuer",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setRefreshExpiration",
+     "parameterTypes": [
+      "long"
+     ]
+    },
+    {
+     "name": "setSecret",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.config.JwtConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.config.JwtConfig$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "cookieDomain"
+    },
+    {
+     "name": "encryptCookies"
+    },
+    {
+     "name": "httpOnlyCookie"
+    },
+    {
+     "name": "refreshTokenCookieName"
+    },
+    {
+     "name": "refreshTokenExpirationDays"
+    },
+    {
+     "name": "sameSiteCookie"
+    },
+    {
+     "name": "secureCookie"
+    },
+    {
+     "name": "ssoConsentUrl"
+    },
+    {
+     "name": "ssoLoginUrl"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.service.AuthService",
+      "io.github.mesubash.iam.authn.security.TokenEncryptionUtil",
+      "io.github.mesubash.iam.authn.security.RedirectAllowlist",
+      "io.github.mesubash.iam.authn.mfa.MfaService",
+      "io.github.mesubash.iam.authn.service.IdentityAdminService"
+     ]
+    },
+    {
+     "name": "exchangeOAuthCode",
+     "parameterTypes": [
+      "java.util.Map",
+      "jakarta.servlet.http.HttpServletRequest",
+      "jakarta.servlet.http.HttpServletResponse"
+     ]
+    },
+    {
+     "name": "forgotPassword",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "login",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.dto.LoginRequest",
+      "jakarta.servlet.http.HttpServletRequest",
+      "jakarta.servlet.http.HttpServletResponse"
+     ]
+    },
+    {
+     "name": "logout",
+     "parameterTypes": [
+      "java.lang.String",
+      "jakarta.servlet.http.HttpServletResponse"
+     ]
+    },
+    {
+     "name": "refreshToken",
+     "parameterTypes": [
+      "jakarta.servlet.http.HttpServletRequest",
+      "jakarta.servlet.http.HttpServletResponse"
+     ]
+    },
+    {
+     "name": "register",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.dto.RegisterRequest"
+     ]
+    },
+    {
+     "name": "requestReactivation",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "resendVerification",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "resetPassword",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "io.github.mesubash.iam.authn.controller.AuthController$ResetPasswordRequest"
+     ]
+    },
+    {
+     "name": "verifyEmail",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "verifyEmailAndSetupPassword",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.dto.VerifyEmailAndPasswordRequest"
+     ]
+    },
+    {
+     "name": "verifyEmailChange",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "verifyReactivation",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.AuthController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.AuthController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.service.IdentityAdminService"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.IdentityAdminController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.IdentityAdminController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.authn.repository.CredentialRepository",
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.shared.service.AuthzQueryService",
+      "io.github.mesubash.iam.authn.security.token.TokenService",
+      "io.github.mesubash.iam.authn.service.NotificationPort",
+      "io.github.mesubash.iam.authn.service.IdentityAdminService",
+      "io.github.mesubash.iam.authn.service.AuthService"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.InternalAccountController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.InternalAccountController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.token.SigningKeyService"
+     ]
+    },
+    {
+     "name": "jwks",
+     "parameterTypes": []
+    },
+    {
+     "name": "rotate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.JwksController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.JwksController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.SecurityEventRepository"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.SecurityAuditController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.token.SessionService"
+     ]
+    },
+    {
+     "name": "listSessions",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.SessionController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.SessionController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedIp",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDeviceLabel",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getLastUsedAt",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.SessionController$SessionView"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.JwtTokenProvider",
+      "io.github.mesubash.iam.authn.security.token.TokenBlacklistService",
+      "io.github.mesubash.iam.authn.repository.SessionRepository",
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.controller.TokenIntrospectionController"
+  },
+  {
+   "methods": [
+    {
+     "name": "getAccessToken",
+     "parameterTypes": []
+    },
+    {
+     "name": "getExpiresIn",
+     "parameterTypes": []
+    },
+    {
+     "name": "getIdentity",
+     "parameterTypes": []
+    },
+    {
+     "name": "getTokenType",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.dto.JwtResponse"
+  },
+  {
+   "fields": [
+    {
+     "name": "email"
+    },
+    {
+     "name": "password"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.dto.LoginRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "email"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "password"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.dto.RegisterRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "newPassword"
+    },
+    {
+     "name": "token"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setNewPassword",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setToken",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.dto.VerifyEmailAndPasswordRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "credentialType"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "identifier"
+    },
+    {
+     "name": "identity"
+    },
+    {
+     "name": "isActive"
+    },
+    {
+     "name": "lastUsedAt"
+    },
+    {
+     "name": "secretHash"
+    },
+    {
+     "name": "updatedAt"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "prePersist",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.entity.Credential"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Credential$CredentialBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Credential$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Credential$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Credential_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Credential__Accessor_rgyvac"
+  },
+  {
+   "fields": [
+    {
+     "name": "accountLockedUntil"
+    },
+    {
+     "name": "accountStatus"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "displayName"
+    },
+    {
+     "name": "emailVerified"
+    },
+    {
+     "name": "failedLoginAttempts"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "lastFailedLoginAt"
+    },
+    {
+     "name": "lastLoginAt"
+    },
+    {
+     "name": "lastLoginIp"
+    },
+    {
+     "name": "mfaEnabled"
+    },
+    {
+     "name": "primaryEmail"
+    },
+    {
+     "name": "updatedAt"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "prePersist",
+     "parameterTypes": []
+    },
+    {
+     "name": "preUpdate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.entity.Identity"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Identity$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Identity$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Identity$IdentityBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Identity_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Identity__Accessor_n7yvez"
+  },
+  {
+   "fields": [
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "expiresAt"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "replacedAt"
+    },
+    {
+     "name": "replacedBy"
+    },
+    {
+     "name": "revokedAt"
+    },
+    {
+     "name": "sessionId"
+    },
+    {
+     "name": "tokenHash"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.entity.RefreshToken"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.RefreshToken$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.RefreshToken$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.RefreshToken$RefreshTokenBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.RefreshToken_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.RefreshToken__Accessor_ujo6ad"
+  },
+  {
+   "fields": [
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "eventType"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "identity"
+    },
+    {
+     "name": "ipAddress"
+    },
+    {
+     "name": "metadata"
+    },
+    {
+     "name": "userAgent"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "prePersist",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.entity.SecurityEvent"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SecurityEvent$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SecurityEvent$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SecurityEvent$SecurityEventBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SecurityEvent_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SecurityEvent__Accessor_6ly4xf"
+  },
+  {
+   "fields": [
+    {
+     "name": "amr"
+    },
+    {
+     "name": "audience"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdIp"
+    },
+    {
+     "name": "deviceLabel"
+    },
+    {
+     "name": "expiresAt"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "identityId"
+    },
+    {
+     "name": "lastUsedAt"
+    },
+    {
+     "name": "revokeReason"
+    },
+    {
+     "name": "revokedAt"
+    },
+    {
+     "name": "userAgent"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.entity.Session"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Session$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Session$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Session$SessionBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Session_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.Session__Accessor_1kk561"
+  },
+  {
+   "fields": [
+    {
+     "name": "algorithm"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "kid"
+    },
+    {
+     "name": "notAfter"
+    },
+    {
+     "name": "privateKey"
+    },
+    {
+     "name": "publicKey"
+    },
+    {
+     "name": "rotatedAt"
+    },
+    {
+     "name": "status"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.entity.SigningKey"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SigningKey$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SigningKey$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SigningKey$SigningKeyBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SigningKey_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.SigningKey__Accessor_omgmuf"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.enums.AccountStatus"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.enums.CredentialType"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.enums.SecurityEventType"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.entity.package-info"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.StringRedisTemplate"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaChallengeService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.mfa.MfaService",
+      "io.github.mesubash.iam.authn.mfa.MfaChallengeService",
+      "io.github.mesubash.iam.authn.repository.IdentityRepository"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaController$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "id"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethod"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethod$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethod$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethod$MfaMethodBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethodRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethod_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaMethod__Accessor_g3ebzv"
+  },
+  {
+   "fields": [
+    {
+     "name": "id"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCode"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCode$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCode$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCode$MfaRecoveryCodeBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCodeRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCode_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.MfaRecoveryCode__Accessor_u2ng92"
+  },
+  {
+   "fields": [
+    {
+     "name": "issuer"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.mfa.TotpService",
+      "io.github.mesubash.iam.authn.mfa.MfaMethodRepository",
+      "io.github.mesubash.iam.authn.mfa.MfaRecoveryCodeRepository",
+      "io.github.mesubash.iam.authn.security.TokenEncryptionUtil",
+      "org.springframework.security.crypto.password.PasswordEncoder",
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.authn.service.SecurityEventService",
+      "org.springframework.data.redis.core.StringRedisTemplate"
+     ]
+    },
+    {
+     "name": "isEnabled",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.MfaService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.mfa.TotpService"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.mfa.package-info"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.repository.CredentialRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.repository.IdentityRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.repository.RefreshTokenRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.repository.SecurityEventRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.repository.SessionRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.repository.SigningKeyRepository"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.authn.repository.CredentialRepository",
+      "io.github.mesubash.iam.shared.service.AuthzQueryService"
+     ]
+    },
+    {
+     "name": "loadUserById",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "loadUserByUsername",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.CustomUserDetailsService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.CustomUserDetailsService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.JwtAuthenticationEntryPoint"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.JwtTokenProvider",
+      "io.github.mesubash.iam.authn.security.CustomUserDetailsService",
+      "io.github.mesubash.iam.authn.security.token.TokenBlacklistService",
+      "io.github.mesubash.iam.authn.security.token.RevocationService"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.JwtAuthenticationFilter"
+  },
+  {
+   "fields": [
+    {
+     "name": "authzQueryService"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.config.JwtConfig",
+      "io.github.mesubash.iam.authn.security.token.SigningKeyService"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.JwtTokenProvider"
+  },
+  {
+   "fields": [
+    {
+     "name": "enabled"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.PwnedPasswordService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.RedirectAllowlist"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.String",
+      "io.github.mesubash.iam.authn.config.JwtConfig"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.TokenEncryptionUtil"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.StringRedisTemplate"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.RedisTokenService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.StringRedisTemplate",
+      "io.github.mesubash.iam.authn.config.JwtConfig"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.RevocationService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.SessionRepository",
+      "io.github.mesubash.iam.authn.repository.RefreshTokenRepository",
+      "io.github.mesubash.iam.authn.security.token.TokenBlacklistService",
+      "io.github.mesubash.iam.authn.security.TokenEncryptionUtil",
+      "org.springframework.data.redis.core.StringRedisTemplate",
+      "io.github.mesubash.iam.authn.config.JwtConfig",
+      "io.github.mesubash.iam.authn.service.SecurityEventService",
+      "io.github.mesubash.iam.authn.security.token.RevocationService",
+      "long",
+      "int"
+     ]
+    },
+    {
+     "name": "createSession",
+     "parameterTypes": [
+      "java.util.UUID",
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.List",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "listActiveSessions",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "revokeSession",
+     "parameterTypes": [
+      "java.util.UUID",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.SessionService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.SessionService$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "entityManager"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.SigningKeyRepository",
+      "org.springframework.transaction.PlatformTransactionManager",
+      "java.lang.String",
+      "int"
+     ]
+    },
+    {
+     "name": "activeKey",
+     "parameterTypes": []
+    },
+    {
+     "name": "bootstrap",
+     "parameterTypes": []
+    },
+    {
+     "name": "jwks",
+     "parameterTypes": []
+    },
+    {
+     "name": "publicKeyFor",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "rotate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.SigningKeyService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.SigningKeyService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.StringRedisTemplate"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.security.token.TokenBlacklistService"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.security.token.TokenService"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.service.AuthService"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.service.IdentityAdminService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.IdentityRepository"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.IdentityQueryServiceImpl"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.IdentityQueryServiceImpl$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "lockoutDurationMinutes"
+    },
+    {
+     "name": "maxLoginAttempts"
+    },
+    {
+     "name": "windowMinutes"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.authn.service.SecurityEventService",
+      "io.github.mesubash.iam.authn.service.NotificationPort"
+     ]
+    },
+    {
+     "name": "unlockIfExpired",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.entity.Identity"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.LoginAttemptService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.LoginAttemptService$$SpringCGLIB$$0"
+  },
+  {
+   "type": "io.github.mesubash.iam.authn.service.NotificationPort"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.SecurityEventRepository",
+      "io.github.mesubash.iam.authn.repository.IdentityRepository"
+     ]
+    },
+    {
+     "name": "logEvent",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.entity.Identity",
+      "io.github.mesubash.iam.authn.entity.enums.SecurityEventType",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.SecurityEventService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.SecurityEventService$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "mfaRequiredRoles"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.authn.repository.CredentialRepository",
+      "org.springframework.security.crypto.password.PasswordEncoder",
+      "org.springframework.security.authentication.AuthenticationManager",
+      "io.github.mesubash.iam.authn.security.JwtTokenProvider",
+      "io.github.mesubash.iam.authn.security.token.TokenService",
+      "io.github.mesubash.iam.authn.security.token.SessionService",
+      "io.github.mesubash.iam.authn.security.token.TokenBlacklistService",
+      "io.github.mesubash.iam.authn.security.TokenEncryptionUtil",
+      "org.springframework.data.redis.core.StringRedisTemplate",
+      "io.github.mesubash.iam.authn.config.JwtConfig",
+      "io.github.mesubash.iam.shared.service.AuthzQueryService",
+      "io.github.mesubash.iam.authn.service.SecurityEventService",
+      "io.github.mesubash.iam.authn.service.NotificationPort",
+      "io.github.mesubash.iam.authn.service.LoginAttemptService",
+      "io.github.mesubash.iam.authn.mfa.MfaService",
+      "io.github.mesubash.iam.authn.mfa.MfaChallengeService",
+      "io.github.mesubash.iam.authn.security.PwnedPasswordService"
+     ]
+    },
+    {
+     "name": "exchangeOAuthCode",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "forgotPassword",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "login",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.dto.LoginRequest",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "logout",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "register",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.dto.RegisterRequest"
+     ]
+    },
+    {
+     "name": "requestReactivation",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "resendVerification",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "resetPassword",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "verifyEmail",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "verifyEmailAndSetupPassword",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "verifyEmailChange",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "verifyReactivation",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.AuthServiceImpl"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.AuthServiceImpl$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.authn.repository.CredentialRepository",
+      "org.springframework.security.crypto.password.PasswordEncoder",
+      "io.github.mesubash.iam.authn.security.token.SessionService",
+      "io.github.mesubash.iam.authn.service.SecurityEventService",
+      "io.github.mesubash.iam.shared.service.AuthzQueryService",
+      "io.github.mesubash.iam.authn.mfa.MfaService",
+      "io.github.mesubash.iam.authn.security.PwnedPasswordService"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.IdentityAdminServiceImpl"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.IdentityAdminServiceImpl$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "logNotificationPort",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.LogNotificationAdapter"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.LogNotificationAdapter$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.LogNotificationAdapter$$SpringCGLIB$$FastClass$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.LogNotificationAdapter$$SpringCGLIB$$FastClass$$1"
+  },
+  {
+   "methods": [
+    {
+     "name": "sendEmailVerification",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "sendPasswordReset",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.LogNotificationAdapter$1"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authn.service.impl.LogNotificationAdapter$1$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.AssignmentService",
+      "io.github.mesubash.iam.authz.service.AuthorizationService"
+     ]
+    },
+    {
+     "name": "createAssignment",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "io.github.mesubash.iam.authz.dto.CreateAssignmentRequest"
+     ]
+    },
+    {
+     "name": "getAssignments",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.Integer",
+      "int"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.AssignmentController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.AuditService",
+      "io.github.mesubash.iam.authz.repository.AdminAuditRepository"
+     ]
+    },
+    {
+     "name": "getAuditByResource",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "int",
+      "int"
+     ]
+    },
+    {
+     "name": "getAuditBySubject",
+     "parameterTypes": [
+      "java.lang.String",
+      "int",
+      "int"
+     ]
+    },
+    {
+     "name": "getStatistics",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.Long"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.AuditController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.AuthorizationService"
+     ]
+    },
+    {
+     "name": "accessList",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "explain",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.AuthorizationRequest",
+      "jakarta.servlet.http.HttpServletRequest"
+     ]
+    },
+    {
+     "name": "simulate",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.SimulateRequest"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.AuthorizationController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.AuthorizationController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.shared.service.AuthzQueryService",
+      "io.github.mesubash.iam.authn.repository.IdentityRepository",
+      "io.github.mesubash.iam.config.FeatureFlags",
+      "io.github.mesubash.iam.authz.service.ServiceRegistryService",
+      "io.github.mesubash.iam.authn.config.JwtConfig"
+     ]
+    },
+    {
+     "name": "getMyPermissions",
+     "parameterTypes": [
+      "java.lang.Object",
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "getMyScopes",
+     "parameterTypes": [
+      "java.lang.Object"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.AuthzMeController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.AuthzMeController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.AssignmentService",
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    },
+    {
+     "name": "grant",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "io.github.mesubash.iam.authz.controller.BreakGlassController$BreakGlassRequest"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.BreakGlassController"
+  },
+  {
+   "fields": [
+    {
+     "name": "reason"
+    },
+    {
+     "name": "roleId"
+    },
+    {
+     "name": "scopeId"
+    },
+    {
+     "name": "subjectId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setDurationMinutes",
+     "parameterTypes": [
+      "java.lang.Integer"
+     ]
+    },
+    {
+     "name": "setReason",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setReferenceId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setRoleId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setScopeId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setSubjectId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.BreakGlassController$BreakGlassRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.ContextAttributeRepository"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.controller.ContextAttributeController$CreateRequest"
+     ]
+    },
+    {
+     "name": "list",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ContextAttributeController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ContextAttributeController$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "name"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setDescription",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setValueType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ContextAttributeController$CreateRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.DenyRuleService"
+     ]
+    },
+    {
+     "name": "createDenyRule",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "io.github.mesubash.iam.authz.dto.CreateDenyRuleRequest"
+     ]
+    },
+    {
+     "name": "getDenyRules",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.DenyRuleController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.PermissionService"
+     ]
+    },
+    {
+     "name": "createPermission",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    },
+    {
+     "name": "getAllPermissions",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.PermissionController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.PermissionGroupService"
+     ]
+    },
+    {
+     "name": "createGroup",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.CreatePermissionGroupRequest"
+     ]
+    },
+    {
+     "name": "getGroups",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.PermissionGroupController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.PolicyService"
+     ]
+    },
+    {
+     "name": "createPolicy",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.CreatePolicyRequest"
+     ]
+    },
+    {
+     "name": "getPolicies",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.PolicyController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.AssignmentService",
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.authz.repository.RoleRepository"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ProvisioningController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ProvisioningController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.ResourceGrantRepository",
+      "io.github.mesubash.iam.authz.repository.PermissionRepository",
+      "io.github.mesubash.iam.authz.service.DelegatedManagementGuard",
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "io.github.mesubash.iam.authz.controller.ResourceGrantController$CreateGrantRequest"
+     ]
+    },
+    {
+     "name": "list",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ResourceGrantController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ResourceGrantController$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "permissionKey"
+    },
+    {
+     "name": "resourceId"
+    },
+    {
+     "name": "resourceType"
+    },
+    {
+     "name": "subjectId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setExpiresAt",
+     "parameterTypes": [
+      "java.time.Instant"
+     ]
+    },
+    {
+     "name": "setPermissionKey",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setResourceId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setResourceType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setScopeId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setSubjectId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setSubjectType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ResourceGrantController$CreateGrantRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.RoleService"
+     ]
+    },
+    {
+     "name": "createRole",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "io.github.mesubash.iam.authz.dto.CreateRoleRequest"
+     ]
+    },
+    {
+     "name": "getAllRoles",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.RoleController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.RoleHierarchyService"
+     ]
+    },
+    {
+     "name": "addHierarchy",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.CreateRoleHierarchyRequest"
+     ]
+    },
+    {
+     "name": "removeHierarchy",
+     "parameterTypes": [
+      "java.util.UUID",
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.RoleHierarchyController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.ScopeService"
+     ]
+    },
+    {
+     "name": "createScope",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.CreateScopeRequest"
+     ]
+    },
+    {
+     "name": "getAllScopes",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "getRoot",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ScopeController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.ServiceRegistryService",
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    },
+    {
+     "name": "list",
+     "parameterTypes": []
+    },
+    {
+     "name": "register",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.controller.ServiceRegistryController$RegisterServiceRequest"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ServiceRegistryController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ServiceRegistryController$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setDisplayName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setOwnedDomains",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.ServiceRegistryController$RegisterServiceRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.SubjectGroupRepository",
+      "io.github.mesubash.iam.authz.repository.SubjectGroupMemberRepository",
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "io.github.mesubash.iam.authz.controller.SubjectGroupController$CreateGroupRequest"
+     ]
+    },
+    {
+     "name": "list",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.SubjectGroupController"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.SubjectGroupController$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "name"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setDescription",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.controller.SubjectGroupController$CreateGroupRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "permission"
+    },
+    {
+     "name": "resource"
+    },
+    {
+     "name": "subject"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "io.github.mesubash.iam.authz.dto.AuthorizationRequest$ResourceContext",
+      "io.github.mesubash.iam.authz.dto.AuthorizationRequest$RequestContext"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.AuthorizationRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.time.Instant",
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.Map"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.AuthorizationRequest$RequestContext"
+  },
+  {
+   "fields": [
+    {
+     "name": "scopeId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.UUID",
+      "java.util.Map"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.AuthorizationRequest$ResourceContext"
+  },
+  {
+   "fields": [
+    {
+     "name": "roleId"
+    },
+    {
+     "name": "scopeId"
+    },
+    {
+     "name": "subjectId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setRoleId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setScopeId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setSubjectId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setSubjectType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreateAssignmentRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "permissionKey"
+    },
+    {
+     "name": "reason"
+    },
+    {
+     "name": "subjectId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setPermissionKey",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setReason",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setSubjectId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreateDenyRuleRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "name"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setDescription",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setParentGroupId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreatePermissionGroupRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "action"
+    },
+    {
+     "name": "domain"
+    },
+    {
+     "name": "key"
+    },
+    {
+     "name": "resource"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setAction",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setDescription",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setDomain",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setKey",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setResource",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreatePermissionRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "name"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setActive",
+     "parameterTypes": [
+      "java.lang.Boolean"
+     ]
+    },
+    {
+     "name": "setConditions",
+     "parameterTypes": [
+      "java.util.Map"
+     ]
+    },
+    {
+     "name": "setDescription",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setEffect",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setPermissionKey",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setPriority",
+     "parameterTypes": [
+      "java.lang.Integer"
+     ]
+    },
+    {
+     "name": "setResourceType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setScopeId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreatePolicyRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "childRoleId"
+    },
+    {
+     "name": "parentRoleId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setChildRoleId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setParentRoleId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreateRoleHierarchyRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "name"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setDescription",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setDisplayName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setOrgType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setOwnerScopeId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setPermissionIds",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreateRoleRequest"
+  },
+  {
+   "fields": [
+    {
+     "name": "name"
+    },
+    {
+     "name": "type"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setCode",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setMetadata",
+     "parameterTypes": [
+      "java.util.Map"
+     ]
+    },
+    {
+     "name": "setName",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "setParentId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setType",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.CreateScopeRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "getReason",
+     "parameterTypes": []
+    },
+    {
+     "name": "getSteps",
+     "parameterTypes": []
+    },
+    {
+     "name": "isAllowed",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.ExplainResponse"
+  },
+  {
+   "methods": [
+    {
+     "name": "getDetail",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getOutcome",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.ExplainResponse$Step"
+  },
+  {
+   "fields": [
+    {
+     "name": "request"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setAddAssignments",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    },
+    {
+     "name": "setRemoveAssignmentIds",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    },
+    {
+     "name": "setRequest",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.dto.AuthorizationRequest"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.SimulateRequest"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "setRoleId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "setScopeId",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.dto.SimulateRequest$Hypothetical"
+  },
+  {
+   "fields": [
+    {
+     "name": "actorEmail"
+    },
+    {
+     "name": "actorId"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "ip"
+    },
+    {
+     "name": "method"
+    },
+    {
+     "name": "path"
+    },
+    {
+     "name": "status"
+    },
+    {
+     "name": "userAgent"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "onCreate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.AdminAuditLog"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AdminAuditLog$AdminAuditLogBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AdminAuditLog$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AdminAuditLog$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AdminAuditLog_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AdminAuditLog__Accessor_llbbfj"
+  },
+  {
+   "fields": [
+    {
+     "name": "active"
+    },
+    {
+     "name": "conditions"
+    },
+    {
+     "name": "expiresAt"
+    },
+    {
+     "name": "grantedAt"
+    },
+    {
+     "name": "grantedBy"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "origin"
+    },
+    {
+     "name": "revokeReason"
+    },
+    {
+     "name": "revokedAt"
+    },
+    {
+     "name": "revokedBy"
+    },
+    {
+     "name": "roleId"
+    },
+    {
+     "name": "scopeId"
+    },
+    {
+     "name": "subjectId"
+    },
+    {
+     "name": "subjectType"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getActive",
+     "parameterTypes": []
+    },
+    {
+     "name": "getConditions",
+     "parameterTypes": []
+    },
+    {
+     "name": "getExpiresAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getGrantedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getGrantedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getOrigin",
+     "parameterTypes": []
+    },
+    {
+     "name": "getRevokeReason",
+     "parameterTypes": []
+    },
+    {
+     "name": "getRevokedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getRevokedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getRoleId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getScopeId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getSubjectId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getSubjectType",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.Assignment"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Assignment$AssignmentBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Assignment$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Assignment$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Assignment_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Assignment__Accessor_u7rrdy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAudit"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAudit$AuthorizationAuditBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAudit$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAudit$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAuditId"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAuditId_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAudit_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.AuthorizationAudit__Accessor_ov4xh7"
+  },
+  {
+   "fields": [
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdBy"
+    },
+    {
+     "name": "description"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "valueType"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDescription",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getValueType",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.ContextAttribute"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ContextAttribute$ContextAttributeBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ContextAttribute$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ContextAttribute$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ContextAttribute_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ContextAttribute__Accessor_9ad6re"
+  },
+  {
+   "fields": [
+    {
+     "name": "id"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.DenyRule"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.DenyRule$DenyRuleBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.DenyRule$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.DenyRule$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.DenyRule_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.DenyRule__Accessor_opl0xt"
+  },
+  {
+   "fields": [
+    {
+     "name": "action"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdBy"
+    },
+    {
+     "name": "description"
+    },
+    {
+     "name": "domain"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "isDeprecated"
+    },
+    {
+     "name": "key"
+    },
+    {
+     "name": "resource"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getAction",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDescription",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDomain",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getIsDeprecated",
+     "parameterTypes": []
+    },
+    {
+     "name": "getKey",
+     "parameterTypes": []
+    },
+    {
+     "name": "getResource",
+     "parameterTypes": []
+    },
+    {
+     "name": "onCreate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.Permission"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Permission$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Permission$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Permission$PermissionBuilder"
+  },
+  {
+   "fields": [
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "description"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "parentGroupId"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDescription",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getParentGroupId",
+     "parameterTypes": []
+    },
+    {
+     "name": "onCreate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroup"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroup$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroup$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroup$PermissionGroupBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember$HibernateAccessOptimizer0_identifierMapper"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember$PermissionGroupMemberBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMemberId"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMemberId_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroupMember__Accessor_ix4kx"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroup_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.PermissionGroup__Accessor_5abx1l"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Permission_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Permission__Accessor_4ol17s"
+  },
+  {
+   "fields": [
+    {
+     "name": "active"
+    },
+    {
+     "name": "conditions"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdBy"
+    },
+    {
+     "name": "description"
+    },
+    {
+     "name": "effect"
+    },
+    {
+     "name": "enforcementMode"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "permissionKey"
+    },
+    {
+     "name": "priority"
+    },
+    {
+     "name": "resourceType"
+    },
+    {
+     "name": "scopeId"
+    },
+    {
+     "name": "updatedAt"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "onCreate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.Policy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Policy$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Policy$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Policy$PolicyBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Policy_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Policy__Accessor_6s3a9h"
+  },
+  {
+   "fields": [
+    {
+     "name": "expiresAt"
+    },
+    {
+     "name": "grantedAt"
+    },
+    {
+     "name": "grantedBy"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "permissionKey"
+    },
+    {
+     "name": "resourceId"
+    },
+    {
+     "name": "resourceType"
+    },
+    {
+     "name": "revokedAt"
+    },
+    {
+     "name": "revokedBy"
+    },
+    {
+     "name": "scopeId"
+    },
+    {
+     "name": "subjectId"
+    },
+    {
+     "name": "subjectType"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.ResourceGrant"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ResourceGrant$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ResourceGrant$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ResourceGrant$ResourceGrantBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ResourceGrant_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ResourceGrant__Accessor_s1qzrf"
+  },
+  {
+   "fields": [
+    {
+     "name": "active"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdBy"
+    },
+    {
+     "name": "description"
+    },
+    {
+     "name": "displayName"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "isSystemRole"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "orgType"
+    },
+    {
+     "name": "ownerScopeId"
+    },
+    {
+     "name": "updatedAt"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getActive",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDescription",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDisplayName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getIsSystemRole",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getOrgType",
+     "parameterTypes": []
+    },
+    {
+     "name": "getOwnerScopeId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getUpdatedAt",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.Role"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Role$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Role$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Role$RoleBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy$HibernateAccessOptimizer0_identifierMapper"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy$RoleHierarchyBuilder"
+  },
+  {
+   "methods": [
+    {
+     "name": "getChildRoleId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getParentRoleId",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchyId"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchyId_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RoleHierarchy__Accessor_5vpxd2"
+  },
+  {
+   "fields": [
+    {
+     "name": "id"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.RolePermission"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RolePermission$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RolePermission$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RolePermission$RolePermissionBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RolePermission_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.RolePermission__Accessor_cr7e2m"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Role_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Role__Accessor_q0ew9b"
+  },
+  {
+   "fields": [
+    {
+     "name": "active"
+    },
+    {
+     "name": "code"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdBy"
+    },
+    {
+     "name": "depth"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "metadata"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "parentId"
+    },
+    {
+     "name": "path"
+    },
+    {
+     "name": "type"
+    },
+    {
+     "name": "updatedAt"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getActive",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCode",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDepth",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getMetadata",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getParentId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getPath",
+     "parameterTypes": []
+    },
+    {
+     "name": "getType",
+     "parameterTypes": []
+    },
+    {
+     "name": "getUpdatedAt",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.Scope"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Scope$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Scope$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Scope$ScopeBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosure"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosure$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosure$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosure$ScopeClosureBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosureId"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosureId_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosure_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeClosure__Accessor_ugx0m8"
+  },
+  {
+   "fields": [
+    {
+     "name": "id"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.ScopeType"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeType$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeType$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeType$ScopeTypeBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeType_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ScopeType__Accessor_dfepe3"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Scope_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.Scope__Accessor_p0xdln"
+  },
+  {
+   "fields": [
+    {
+     "name": "active"
+    },
+    {
+     "name": "apiKeyHash"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "displayName"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "lastSeenAt"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "ownedDomains"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getActive",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDisplayName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getLastSeenAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getOwnedDomains",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.ServiceClient"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ServiceClient$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ServiceClient$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ServiceClient$ServiceClientBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ServiceClient_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.ServiceClient__Accessor_eq15cp"
+  },
+  {
+   "fields": [
+    {
+     "name": "active"
+    },
+    {
+     "name": "createdAt"
+    },
+    {
+     "name": "createdBy"
+    },
+    {
+     "name": "description"
+    },
+    {
+     "name": "id"
+    },
+    {
+     "name": "name"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "getActive",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedAt",
+     "parameterTypes": []
+    },
+    {
+     "name": "getCreatedBy",
+     "parameterTypes": []
+    },
+    {
+     "name": "getDescription",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroup"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroup$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroup$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroup$SubjectGroupBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember$HibernateInstantiator"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember$HibernateProxy"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember$Key"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember$SubjectGroupMemberBuilder"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember_$Key_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroupMember__Accessor_56wjba"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroup_"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.SubjectGroup__Accessor_czw644"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.entity.package-info"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.AdminAuditRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.AssignmentRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.AuthorizationAuditRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.ContextAttributeRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.DenyRuleRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.PermissionGroupMemberRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.PermissionGroupRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.PermissionRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.PolicyRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.ResourceGrantRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.RoleHierarchyRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.RolePermissionRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.RoleRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.ScopeClosureRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.ScopeRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.ScopeTypeRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.ServiceClientRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.SubjectGroupMemberRepository"
+  },
+  {
+   "type": "io.github.mesubash.iam.authz.repository.SubjectGroupRepository"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AdminAuditRepository"
+     ]
+    },
+    {
+     "name": "record",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.entity.AdminAuditLog"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AdminAuditService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AdminAuditService$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "breakGlassWebhook"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.authz.repository.RoleRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeClosureRepository",
+      "io.github.mesubash.iam.authz.service.CacheService",
+      "io.github.mesubash.iam.authz.service.DelegatedManagementGuard"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.UUID",
+      "java.util.UUID",
+      "java.time.Instant",
+      "java.util.Map"
+     ]
+    },
+    {
+     "name": "createBreakGlass",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "java.lang.String",
+      "java.util.UUID",
+      "java.util.UUID",
+      "int",
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    },
+    {
+     "name": "getAll",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AssignmentService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AssignmentService$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "createAheadMonths"
+    },
+    {
+     "name": "enabled"
+    },
+    {
+     "name": "timezone"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.jdbc.core.JdbcTemplate",
+      "org.springframework.beans.factory.ObjectProvider"
+     ]
+    },
+    {
+     "name": "initialize",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuditPartitionService"
+  },
+  {
+   "fields": [
+    {
+     "name": "action"
+    },
+    {
+     "name": "enabled"
+    },
+    {
+     "name": "retentionMonths"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.jdbc.core.JdbcTemplate",
+      "org.springframework.beans.factory.ObjectProvider"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuditRetentionService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AuthorizationAuditRepository"
+     ]
+    },
+    {
+     "name": "getByResource",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "int",
+      "int"
+     ]
+    },
+    {
+     "name": "getBySubjectId",
+     "parameterTypes": [
+      "java.lang.String",
+      "int",
+      "int"
+     ]
+    },
+    {
+     "name": "getStatistics",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.time.Instant"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuditService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuditService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AuthorizationAuditRepository"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuditWriter"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuditWriter$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.authz.repository.DenyRuleRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeClosureRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeRepository",
+      "io.github.mesubash.iam.authz.repository.RolePermissionRepository",
+      "io.github.mesubash.iam.authz.repository.RoleHierarchyRepository",
+      "io.github.mesubash.iam.authz.service.AuditWriter",
+      "io.github.mesubash.iam.authz.service.CacheService",
+      "io.micrometer.core.instrument.MeterRegistry",
+      "io.github.mesubash.iam.authz.service.PolicyService",
+      "io.github.mesubash.iam.authz.service.PolicyEvaluator",
+      "io.github.mesubash.iam.authz.repository.ResourceGrantRepository",
+      "io.github.mesubash.iam.authz.repository.SubjectGroupMemberRepository",
+      "java.lang.String",
+      "boolean",
+      "boolean"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuthorizationService"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.authz.repository.RoleRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeRepository",
+      "io.github.mesubash.iam.authz.service.AuthorizationService"
+     ]
+    },
+    {
+     "name": "getEffectivePermissions",
+     "parameterTypes": [
+      "java.util.UUID",
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "getRolesForIdentity",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "getScopesForIdentity",
+     "parameterTypes": [
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuthzQueryServiceImpl"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.AuthzQueryServiceImpl$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.RedisTemplate",
+      "int",
+      "int",
+      "int",
+      "int",
+      "int"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.CacheService"
+  },
+  {
+   "methods": [
+    {
+     "name": "getEpoch",
+     "parameterTypes": []
+    },
+    {
+     "name": "getPolicyVersion",
+     "parameterTypes": []
+    },
+    {
+     "name": "getRoleVersion",
+     "parameterTypes": []
+    },
+    {
+     "name": "getScopeVersion",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.CacheService$CacheStats"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeClosureRepository",
+      "io.github.mesubash.iam.authz.repository.RolePermissionRepository",
+      "io.github.mesubash.iam.authz.repository.RoleHierarchyRepository"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.DelegatedManagementGuard"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.DenyRuleRepository",
+      "io.github.mesubash.iam.authz.repository.PermissionRepository",
+      "io.github.mesubash.iam.authz.service.CacheService",
+      "io.github.mesubash.iam.authz.service.DelegatedManagementGuard"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.UUID",
+      "java.lang.String",
+      "java.lang.String",
+      "java.time.Instant"
+     ]
+    },
+    {
+     "name": "getBySubjectId",
+     "parameterTypes": [
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.DenyRuleService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.DenyRuleService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.PermissionGroupRepository",
+      "io.github.mesubash.iam.authz.repository.PermissionGroupMemberRepository",
+      "io.github.mesubash.iam.authz.repository.PermissionRepository"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "getAll",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PermissionGroupService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PermissionGroupService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.PermissionRepository"
+     ]
+    },
+    {
+     "name": "createBatch",
+     "parameterTypes": [
+      "java.util.List"
+     ]
+    },
+    {
+     "name": "getAllActive",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PermissionService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PermissionService$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "contextAttributeRepository"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PolicyEvaluator"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.PolicyRepository",
+      "io.github.mesubash.iam.authz.service.CacheService",
+      "io.github.mesubash.iam.authz.repository.PermissionRepository",
+      "io.github.mesubash.iam.authz.repository.ContextAttributeRepository"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.entity.Policy"
+     ]
+    },
+    {
+     "name": "getAll",
+     "parameterTypes": []
+    },
+    {
+     "name": "getAllActiveOrdered",
+     "parameterTypes": []
+    },
+    {
+     "name": "getApplicablePolicies",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PolicyService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.PolicyService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.RoleHierarchyRepository",
+      "io.github.mesubash.iam.authz.repository.RoleRepository",
+      "io.github.mesubash.iam.authz.service.CacheService"
+     ]
+    },
+    {
+     "name": "addParentRole",
+     "parameterTypes": [
+      "java.util.UUID",
+      "java.util.UUID"
+     ]
+    },
+    {
+     "name": "removeParentRole",
+     "parameterTypes": [
+      "java.util.UUID",
+      "java.util.UUID"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.RoleHierarchyService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.RoleHierarchyService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.RoleRepository",
+      "io.github.mesubash.iam.authz.repository.RolePermissionRepository",
+      "io.github.mesubash.iam.authz.repository.RoleHierarchyRepository",
+      "io.github.mesubash.iam.authz.repository.PermissionRepository",
+      "io.github.mesubash.iam.authz.service.AuthorizationService",
+      "io.github.mesubash.iam.authz.service.DelegatedManagementGuard",
+      "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+      "io.github.mesubash.iam.authz.service.CacheService"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.UserPrincipal",
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.UUID",
+      "java.util.List"
+     ]
+    },
+    {
+     "name": "getAllActive",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.RoleService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.RoleService$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "entityManager"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.ScopeRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeClosureRepository",
+      "io.github.mesubash.iam.authz.repository.ScopeTypeRepository",
+      "io.github.mesubash.iam.authz.service.CacheService"
+     ]
+    },
+    {
+     "name": "create",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.UUID",
+      "java.util.Map"
+     ]
+    },
+    {
+     "name": "getAllActive",
+     "parameterTypes": []
+    },
+    {
+     "name": "getRoot",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.ScopeService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.ScopeService$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.ServiceClientRepository",
+      "io.github.mesubash.iam.authz.repository.PermissionRepository"
+     ]
+    },
+    {
+     "name": "listAll",
+     "parameterTypes": []
+    },
+    {
+     "name": "register",
+     "parameterTypes": [
+      "java.lang.String",
+      "java.lang.String",
+      "java.util.List"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.ServiceRegistryService"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.authz.service.ServiceRegistryService$$SpringCGLIB$$0"
+  },
+  {
+   "type": "io.github.mesubash.iam.config.AdminAuditFilter"
+  },
+  {
+   "methods": [
+    {
+     "name": "auditExecutor",
+     "parameterTypes": []
+    },
+    {
+     "name": "cacheExecutor",
+     "parameterTypes": []
+    },
+    {
+     "name": "notificationExecutor",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.AsyncConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.AsyncConfig$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.AsyncConfig$$SpringCGLIB$$FastClass$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.AsyncConfig$$SpringCGLIB$$FastClass$$1"
+  },
+  {
+   "methods": [
+    {
+     "name": "cacheManager",
+     "parameterTypes": [
+      "org.springframework.data.redis.connection.RedisConnectionFactory"
+     ]
+    },
+    {
+     "name": "redisTemplate",
+     "parameterTypes": [
+      "org.springframework.data.redis.connection.RedisConnectionFactory"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.CacheConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.CacheConfig$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.CacheConfig$$SpringCGLIB$$FastClass$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.CacheConfig$$SpringCGLIB$$FastClass$$1"
+  },
+  {
+   "methods": [
+    {
+     "name": "setBreakGlass",
+     "parameterTypes": [
+      "boolean"
+     ]
+    },
+    {
+     "name": "setGroups",
+     "parameterTypes": [
+      "boolean"
+     ]
+    },
+    {
+     "name": "setIntrospection",
+     "parameterTypes": [
+      "boolean"
+     ]
+    },
+    {
+     "name": "setOauth2",
+     "parameterTypes": [
+      "boolean"
+     ]
+    },
+    {
+     "name": "setResourceGrants",
+     "parameterTypes": [
+      "boolean"
+     ]
+    },
+    {
+     "name": "setRevocationFeed",
+     "parameterTypes": [
+      "boolean"
+     ]
+    },
+    {
+     "name": "setServiceRegistry",
+     "parameterTypes": [
+      "boolean"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.FeatureFlags"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.FeatureFlags$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "entityManager"
+    },
+    {
+     "name": "failOnError"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.ScopeRepository",
+      "io.github.mesubash.iam.authz.repository.RoleRepository",
+      "io.github.mesubash.iam.authz.repository.RolePermissionRepository"
+     ]
+    },
+    {
+     "name": "validate",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.IntegrityValidator"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.LTreeJdbcType"
+  },
+  {
+   "type": "io.github.mesubash.iam.config.NativeHints"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.NativeHints$$SpringCGLIB$$0"
+  },
+  {
+   "type": "io.github.mesubash.iam.config.NativeHints$Registrar"
+  },
+  {
+   "type": "io.github.mesubash.iam.config.OpenApiConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.OpenApiConfig$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "failMode"
+    },
+    {
+     "name": "maxRequests"
+    },
+    {
+     "name": "refreshCookieName"
+    },
+    {
+     "name": "refreshMaxRequests"
+    },
+    {
+     "name": "windowSeconds"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.StringRedisTemplate"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.RateLimitFilter"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.RequestLoggingFilter"
+  },
+  {
+   "type": "io.github.mesubash.iam.config.SchedulingConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.SchedulingConfig$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "entityManager"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.ScopeReconciliationJob"
+  },
+  {
+   "fields": [
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.ScopeReconciliationJob$$SpringCGLIB$$0"
+  },
+  {
+   "fields": [
+    {
+     "name": "allowCredentials"
+    },
+    {
+     "name": "allowedHeaders"
+    },
+    {
+     "name": "allowedMethods"
+    },
+    {
+     "name": "allowedOrigins"
+    }
+   ],
+   "methods": [
+    {
+     "name": "authenticationManager",
+     "parameterTypes": []
+    },
+    {
+     "name": "corsConfigurationSource",
+     "parameterTypes": []
+    },
+    {
+     "name": "filterChain",
+     "parameterTypes": [
+      "org.springframework.security.config.annotation.web.builders.HttpSecurity"
+     ]
+    },
+    {
+     "name": "httpFirewall",
+     "parameterTypes": []
+    },
+    {
+     "name": "passwordEncoder",
+     "parameterTypes": []
+    },
+    {
+     "name": "webSecurityCustomizer",
+     "parameterTypes": [
+      "org.springframework.security.web.firewall.HttpFirewall"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.SecurityConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authn.security.CustomUserDetailsService",
+      "io.github.mesubash.iam.authn.security.JwtAuthenticationEntryPoint",
+      "io.github.mesubash.iam.authn.security.JwtAuthenticationFilter",
+      "io.github.mesubash.iam.shared.security.ApiKeyAuthFilter",
+      "io.github.mesubash.iam.shared.security.JwtAuthFilter",
+      "io.github.mesubash.iam.config.RateLimitFilter",
+      "io.github.mesubash.iam.authz.service.AdminAuditService"
+     ]
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.SecurityConfig$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.SecurityConfig$$SpringCGLIB$$FastClass$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.config.SecurityConfig$$SpringCGLIB$$FastClass$$1"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.service.CacheService",
+      "io.micrometer.core.instrument.MeterRegistry"
+     ]
+    },
+    {
+     "name": "getCacheStats",
+     "parameterTypes": []
+    },
+    {
+     "name": "getMetrics",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.HealthController"
+  },
+  {
+   "methods": [
+    {
+     "name": "databaseHealthIndicator",
+     "parameterTypes": []
+    },
+    {
+     "name": "redisHealthIndicator",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.HealthIndicatorsConfig"
+  },
+  {
+   "fields": [
+    {
+     "name": "$$beanFactory"
+    },
+    {
+     "name": "CGLIB$CALLBACK_FILTER"
+    },
+    {
+     "name": "CGLIB$FACTORY_DATA"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "org.springframework.data.redis.core.RedisTemplate",
+      "org.springframework.jdbc.core.JdbcTemplate"
+     ]
+    },
+    {
+     "name": "CGLIB$SET_STATIC_CALLBACKS",
+     "parameterTypes": [
+      "org.springframework.cglib.proxy.Callback[]"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.HealthIndicatorsConfig$$SpringCGLIB$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.HealthIndicatorsConfig$$SpringCGLIB$$FastClass$$0"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "java.lang.Class"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.HealthIndicatorsConfig$$SpringCGLIB$$FastClass$$1"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    },
+    {
+     "name": "features",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.MetaController"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.controller.RootRedirectController"
+  },
+  {
+   "methods": [
+    {
+     "name": "getData",
+     "parameterTypes": []
+    },
+    {
+     "name": "getMessage",
+     "parameterTypes": []
+    },
+    {
+     "name": "isSuccess",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.dto.ApiResponse"
+  },
+  {
+   "methods": [
+    {
+     "name": "getError",
+     "parameterTypes": []
+    },
+    {
+     "name": "getMessage",
+     "parameterTypes": []
+    },
+    {
+     "name": "getPath",
+     "parameterTypes": []
+    },
+    {
+     "name": "getStatus",
+     "parameterTypes": []
+    },
+    {
+     "name": "getTimestamp",
+     "parameterTypes": []
+    },
+    {
+     "name": "getValidationErrors",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.dto.ErrorResponse"
+  },
+  {
+   "methods": [
+    {
+     "name": "getCode",
+     "parameterTypes": []
+    },
+    {
+     "name": "getId",
+     "parameterTypes": []
+    },
+    {
+     "name": "getName",
+     "parameterTypes": []
+    },
+    {
+     "name": "getType",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.dto.ScopeSummaryDto"
+  },
+  {
+   "methods": [
+    {
+     "name": "getMessage",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.dto.SuccessResponse"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    },
+    {
+     "name": "handleConflict",
+     "parameterTypes": [
+      "io.github.mesubash.iam.shared.exception.ConflictException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleDataAccess",
+     "parameterTypes": [
+      "org.springframework.dao.DataAccessException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleGenericException",
+     "parameterTypes": [
+      "java.lang.Exception",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleIllegalArgument",
+     "parameterTypes": [
+      "java.lang.IllegalArgumentException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleInternalAuth",
+     "parameterTypes": [
+      "org.springframework.security.authentication.InternalAuthenticationServiceException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleNoHandlerFound",
+     "parameterTypes": [
+      "org.springframework.web.servlet.NoHandlerFoundException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleTokenException",
+     "parameterTypes": [
+      "java.lang.RuntimeException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    },
+    {
+     "name": "handleUnauthorized",
+     "parameterTypes": [
+      "io.github.mesubash.iam.shared.exception.UnauthorizedException",
+      "org.springframework.web.context.request.WebRequest"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.exception.GlobalExceptionHandler"
+  },
+  {
+   "fields": [
+    {
+     "name": "internalApiKey"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": [
+      "io.github.mesubash.iam.authz.repository.ServiceClientRepository",
+      "io.github.mesubash.iam.config.FeatureFlags"
+     ]
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.security.ApiKeyAuthFilter"
+  },
+  {
+   "fields": [
+    {
+     "name": "audience"
+    },
+    {
+     "name": "issuer"
+    },
+    {
+     "name": "jwtSecret"
+    }
+   ],
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.security.JwtAuthFilter"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.security.RestAccessDeniedHandler"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.github.mesubash.iam.shared.security.RestAuthenticationEntryPoint"
+  },
+  {
+   "type": "io.github.mesubash.iam.shared.service.AuthzQueryService"
+  },
+  {
+   "type": "io.github.mesubash.iam.shared.service.IdentityQueryService"
+  },
+  {
+   "type": "io.jsonwebtoken.Claims"
+  },
+  {
+   "type": "io.jsonwebtoken.Header"
+  },
+  {
+   "type": "io.jsonwebtoken.Identifiable"
+  },
+  {
+   "type": "io.jsonwebtoken.JwsHeader"
+  },
+  {
+   "type": "io.jsonwebtoken.ProtectedHeader"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.DefaultClaims"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.DefaultClaimsBuilder$Supplier"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.DefaultHeader"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.DefaultJwsHeader"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.DefaultJwtBuilder$Supplier"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.DefaultJwtHeaderBuilder$Supplier"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.DefaultJwtParserBuilder$Supplier"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.DefaultProtectedHeader"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.ParameterMap"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.io.StandardCompressionAlgorithms"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.lang.Nameable"
+  },
+  {
+   "type": "io.jsonwebtoken.impl.lang.ParameterReadable"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.security.DefaultKeyOperationBuilder$Supplier"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.security.DefaultKeyOperationPolicyBuilder$Supplier"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.security.StandardEncryptionAlgorithms"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.security.StandardKeyAlgorithms"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.security.StandardKeyOperations"
+  },
+  {
+   "methods": [
+    {
+     "name": "<init>",
+     "parameterTypes": []
+    }
+   ],
+   "type": "io.jsonwebtoken.impl.security.StandardSecureDigestAlgorithms"
+  },
+  {
+   "type": "io.jsonwebtoken.jackson.io.JacksonDeserializer"
+  },
+  {
+   "type": "io.jsonwebtoken.jackson.io.JacksonSerializer"
+  },
+  {
+   "type": "io.jsonwebtoken.security.X509Accessor"
+  },
+  {
+   "type": {
+    "lambda": {
+     "declaringClass": "io.github.mesubash.iam.config.SecurityConfig",
+     "interfaces": [
+      "org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer"
+     ]
+    }
+   }
+  },
+  {
+   "type": {
+    "lambda": {
+     "declaringClass": "io.github.mesubash.iam.controller.HealthIndicatorsConfig",
+     "interfaces": [
+      "org.springframework.boot.health.contributor.HealthIndicator"
+     ]
+    }
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.mfa.MfaMethodRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.mfa.MfaRecoveryCodeRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.repository.CredentialRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.repository.IdentityRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.repository.RefreshTokenRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.repository.SecurityEventRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.repository.SessionRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authn.repository.SigningKeyRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.AdminAuditRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.AssignmentRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.AuthorizationAuditRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.ContextAttributeRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.DenyRuleRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.PermissionGroupMemberRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.PermissionGroupRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.PermissionRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.PolicyRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.ResourceGrantRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.RoleHierarchyRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.RolePermissionRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.RoleRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.ScopeClosureRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.ScopeRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.ScopeTypeRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.ServiceClientRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.SubjectGroupMemberRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  },
+  {
+   "type": {
+    "proxy": [
+     "io.github.mesubash.iam.authz.repository.SubjectGroupRepository",
+     "org.springframework.data.repository.Repository",
+     "org.springframework.transaction.interceptor.TransactionalProxy",
+     "org.springframework.aop.framework.Advised",
+     "org.springframework.core.DecoratingProxy"
+    ]
+   }
+  }
+ ],
+ "resources": [
+  {
+   "glob": "META-INF/services/io.jsonwebtoken.io.Deserializer"
+  },
+  {
+   "glob": "META-INF/services/io.jsonwebtoken.io.Serializer"
+  }
+ ]
+}
