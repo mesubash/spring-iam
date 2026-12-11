@@ -4,7 +4,9 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may change behaviour).
 
-## [Unreleased]
+## [0.5.1] - 2026-12-11
+
+Login reliability under concurrency and clearer errors. No configuration changes.
 
 ### Fixed
 
@@ -270,6 +272,7 @@ A security release. Upgrading is recommended for every deployment.
 
 First public release.
 
+[0.5.1]: https://github.com/mesubash/spring-iam/compare/v0.5.0...v0.5.1
 [0.5.0]: https://github.com/mesubash/spring-iam/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mesubash/spring-iam/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/mesubash/spring-iam/compare/v0.3.0...v0.3.1
