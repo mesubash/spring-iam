@@ -58,6 +58,7 @@ import java.util.UUID;
 public class AuthServiceImpl implements AuthService {
 
     private final IdentityRepository identityRepository;
+    private final org.springframework.transaction.support.TransactionTemplate transactionTemplate;
     private final CredentialRepository credentialRepository;
     private final PasswordEncoder passwordEncoder;
     private final AuthenticationManager authenticationManager;
@@ -117,7 +118,9 @@ public class AuthServiceImpl implements AuthService {
     }
 
     @Override
-    @Transactional
+    // Not @Transactional: the bcrypt check and the lockout bookkeeping (own REQUIRES_NEW txs) must not
+    // hold a pooled connection while waiting for a second one, or a burst of logins starves the pool.
+    // Only issuing the session runs in a transaction.
     public LoginResult login(LoginRequest request, String ipAddress, String userAgent) {
         log.info("User attempting to login: {}", request.getEmail());
         // Validated before the password check: a bad audience is a client bug, not a failed login.
@@ -145,7 +148,7 @@ public class AuthServiceImpl implements AuthService {
         }
 
         ensureAccountActive(identity);
-        return afterFirstFactor(identity, "pwd", audience, ipAddress, userAgent);
+        return transactionTemplate.execute(tx -> afterFirstFactor(identity, "pwd", audience, ipAddress, userAgent));
     }
 
     /**
@@ -175,6 +178,9 @@ public class AuthServiceImpl implements AuthService {
     /** Mint a session + tokens for a fully authenticated identity. One session per device. */
     private JwtResponse issueSession(Identity identity, String ipAddress, String userAgent, List<String> amr,
                                      String audience) {
+        // Lock the identity before any session write: one lock order for every login path.
+        identity = identityRepository.findByIdForUpdate(identity.getId())
+                .orElseThrow(() -> new UnauthorizedException("Account no longer exists"));
         identity.setLastLoginAt(OffsetDateTime.now());
         identity.setFailedLoginAttempts(0);
         identity.setAccountLockedUntil(null);

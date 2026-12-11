@@ -4,6 +4,21 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may change behaviour).
 
+## [Unreleased]
+
+### Fixed
+
+- **Concurrent logins for the same account no longer fail.** With 20 at once,
+  only 1–2 used to succeed: the rest deadlocked in PostgreSQL. Issuing a session
+  now locks the identity row first, so they queue instead.
+- **A burst of logins no longer stalls the service.** Login held a database
+  connection through the password check while waiting for a second one for the
+  lockout bookkeeping, so about 20 simultaneous attempts (right or wrong
+  password) exhausted the pool for 30 s. Only issuing the session holds a
+  connection now.
+- **Malformed request values return 400, not 500**: a non-UUID id in the path,
+  a non-numeric query parameter, or a missing required parameter or header.
+
 ## [0.5.0] - 2026-12-11
 
 Lighter and easier to deploy from any stack.
