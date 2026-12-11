@@ -4,7 +4,19 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may change behaviour).
 
-## [Unreleased]
+## [0.5.0] - 2026-12-11
+
+Lighter and easier to deploy from any stack.
+
+### Upgrade notes
+
+- **Nothing to change for existing Redis deployments.** `IAM_STORE` defaults to
+  `redis`, with the same keys as before.
+- **Flyway runs through Spring Boot's auto-configuration.** If you replaced the
+  `Flyway` bean in a fork, configure it through `spring.flyway.*` instead.
+- **`spring.cache.*` and `spring.jpa.defer-datasource-initialization` were
+  removed** from `application.yml`. Remove them from your own overrides too: the
+  latter makes migrations run too late on an empty database.
 
 ### Added
 
@@ -243,6 +255,7 @@ A security release. Upgrading is recommended for every deployment.
 
 First public release.
 
+[0.5.0]: https://github.com/mesubash/spring-iam/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/mesubash/spring-iam/compare/v0.3.1...v0.4.0
 [0.3.1]: https://github.com/mesubash/spring-iam/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/mesubash/spring-iam/compare/v0.2.0...v0.3.0
