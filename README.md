@@ -53,6 +53,42 @@ docker compose up -d
 Dev seed admin (from `V5__example_seed.sql`): `admin@example.com` /
 `Admin@123!`. **Replace V5 for production.**
 
+### Run the published image (no build, no Redis)
+
+Each release publishes `ghcr.io/mesubash/spring-iam:<version>` (JVM) and
+`:<version>-native` (native, smaller), for amd64 and arm64. For one small
+deployment, this `docker-compose.yml` is all you need:
+
+```yaml
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment: { POSTGRES_PASSWORD: change-me, POSTGRES_DB: iam_db }
+    volumes: [iam_db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 2s
+      retries: 30
+  iam:
+    image: ghcr.io/mesubash/spring-iam:latest-native
+    depends_on:
+      postgres: { condition: service_healthy }   # the native image starts faster than Postgres
+    restart: unless-stopped
+    ports: ["8080:8080"]
+    environment:
+      DB_HOST: postgres
+      DB_PASSWORD: change-me
+      IAM_STORE: memory   # single instance, no Redis; use redis + REDIS_HOST to scale out
+      # For production also set the secrets listed in .env.example
+      # (IAM_KEY_ENCRYPTION_KEY, IAM_COOKIE_KEY, IAM_INTERNAL_API_KEY, ...).
+volumes:
+  iam_db:
+```
+
+Each release also attaches the API spec (`openapi.json`), so you can generate a
+typed client for any language. To verify tokens from Node, Python or Go, see
+[the integration guide](docs/INTEGRATION_GUIDE.md#3-verify-tokens-locally-all-modes).
+
 ---
 
 ### Native image (small footprint)

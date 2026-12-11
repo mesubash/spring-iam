@@ -61,7 +61,53 @@ want to skip PDP calls entirely for simple apps.
 (≤ 15 min). If you need tighter revocation, call introspection (§6) or poll the
 revocation feed on sensitive paths.
 
+**Node** (`npm i jose`):
+
+```js
+import { createRemoteJWKSet, jwtVerify } from "jose";
+
+const JWKS = createRemoteJWKSet(new URL(`${IAM}/.well-known/jwks.json`)); // caches, refetches on new kid
+
+export async function verify(token) {
+  const { payload } = await jwtVerify(token, JWKS, { algorithms: ["RS256"] /*, audience: "billing" */ });
+  if (payload.typ !== "access") throw new Error("not an access token");
+  return payload; // sub, sid, roles / perms
+}
+```
+
+**Python** (`pip install "pyjwt[crypto]"`):
+
+```python
+import jwt
+
+jwks = jwt.PyJWKClient(f"{IAM}/.well-known/jwks.json")  # caches keys
+
+def verify(token: str) -> dict:
+    key = jwks.get_signing_key_from_jwt(token).key
+    # With per-app audiences, pass audience="billing" instead of turning the check off.
+    claims = jwt.decode(token, key, algorithms=["RS256"], options={"verify_aud": False})
+    if claims.get("typ") != "access":
+        raise jwt.InvalidTokenError("not an access token")
+    return claims
+```
+
+**Go** (`github.com/golang-jwt/jwt/v5`, `github.com/MicahParks/keyfunc/v3`; Go 1.25+):
+
+```go
+jwks, err := keyfunc.NewDefault([]string{iam + "/.well-known/jwks.json"}) // refreshes in the background
+// ...
+claims := jwt.MapClaims{}
+tok, err := jwt.ParseWithClaims(raw, claims, jwks.Keyfunc,
+    jwt.WithValidMethods([]string{"RS256"}) /*, jwt.WithAudience("billing") */)
+if err != nil || !tok.Valid || claims["typ"] != "access" {
+    // 401
+}
+```
+
 ### 3.1 Sign-out cutoff (shared Redis)
+
+Needs the IAM to run with `IAM_STORE=redis` (the default); with `IAM_STORE=memory`
+there is no shared Redis to read, so use introspection or the revocation feed (§6).
 
 If your service can read the IAM's Redis, you can close that window for
 whole-account events without any HTTP call. Whenever the IAM ends **all** of an
@@ -107,13 +153,15 @@ enabled.
 ```jsonc
 POST {IAM}/api/v1/authorize
 {
-  "subjectId": "c3d9…",                    // from the user's token `sub`
+  "subject": "c3d9…",                      // from the user's token `sub`
   "permission": "invoice.invoice.approve",
-  "resourceType": "invoice",               // optional
-  "resourceId": "INV-7",                    // optional
-  "scopeId": "…",                           // optional, defaults to ROOT
-  "context": { "additional": { "mfa": true },
-               "resourceMetadata": { "amount": 9000 } } }
+  "resource": {
+    "scopeId": "…",                         // required: the scope to check in (ROOT's id for global)
+    "type": "invoice",                      // optional
+    "id": "INV-7",                          // optional
+    "metadata": { "amount": 9000 }          // optional, for ABAC policies
+  },
+  "context": { "additionalContext": { "mfa": true } } }   // optional
 
 → { "authorized": true, "reason": "allowed", "policyVersion": 4172, "auditId": "…" }
 ```

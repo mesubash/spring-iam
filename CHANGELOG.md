@@ -4,6 +4,34 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/) (pre-1.0: minor versions may change behaviour).
 
+## [Unreleased]
+
+### Added
+
+- **Redis is optional.** `IAM_STORE=memory` keeps sessions, one-time codes,
+  revocations, rate limits and the authorization cache in process memory, so a
+  single small deployment needs only PostgreSQL. `IAM_STORE=redis` stays the
+  default and is required for more than one instance. The choice is made at
+  startup, so one image (JVM or native) serves both modes.
+- **Native image** (`Dockerfile.native`): ~0.6 s startup and ~130 MB idle memory,
+  against ~4.5 s and ~650 MB for the JVM image.
+- **Release workflow:** each `v*` tag publishes `ghcr.io/<owner>/spring-iam:<version>`
+  and `:<version>-native` (amd64 + arm64) and attaches `openapi.json` to the release.
+- Token verification examples for Node, Python and Go in the integration guide.
+
+### Changed
+
+- Flyway now runs through Spring Boot's own auto-configuration
+  (`spring-boot-starter-flyway`); the same `spring.flyway.*` settings apply.
+- The unused Spring cache manager (`spring.cache.*`) is gone; the authorization
+  cache never used it.
+
+### Fixed
+
+- Integration guide: the `/api/v1/authorize` example showed a request shape the
+  API rejects. It now shows `subject` and the nested `resource` with its required
+  `scopeId`.
+
 ## [0.4.0] - 2026-11-16
 
 Multi-app and service-integration features.
